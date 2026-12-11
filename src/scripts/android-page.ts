@@ -1,4 +1,3 @@
-import { heroSectionId, pageSections } from "../data/android";
 import { initPlatformPage } from "./shared/platform-page";
 
 const ANDROID_APP_VERSIONS_API_PREFIX = import.meta.env.PUBLIC_API_PREFIX;
@@ -34,6 +33,6 @@ const updateAndroidDownloadLinks = async () => {
 };
 
 export const initAndroidPage = () => {
-  initPlatformPage({ heroSectionId, pageSections });
+  initPlatformPage();
   void updateAndroidDownloadLinks();
 };

@@ -16,19 +16,17 @@ interface Props {
   wrapperClass?: string;
   imageClass?: string;
   radiusClass?: string;
-  skeletonClass?: string;
   class?: string;
 }
 
-const { src, alt, width, height, widths, sizes, format, densities, priority = false, wrapperClass = "", imageClass = "", radiusClass = "rounded-[1.75rem]", skeletonClass = "", class: legacyImageClass = "" } = Astro.props as Props;
+const { src, alt, width, height, widths, sizes, format, densities, priority = false, wrapperClass = "", imageClass = "", radiusClass = "rounded-[1.75rem]", class: legacyImageClass = "" } = Astro.props as Props;
 
 const resolvedWidth = width ?? src.width;
 const resolvedHeight = height ?? src.height;
 const aspectRatio = resolvedWidth > 0 && resolvedHeight > 0 ? `${resolvedWidth} / ${resolvedHeight}` : undefined;
 const rootStyle = aspectRatio ? `aspect-ratio: ${aspectRatio};` : undefined;
-const mergedImageClass = ["smart-image__asset", legacyImageClass, imageClass].filter(Boolean).join(" ");
+const mergedImageClass = [legacyImageClass, imageClass].filter(Boolean).join(" ");
 const mergedWrapperClass = ["smart-image", radiusClass, wrapperClass].filter(Boolean).join(" ");
-const mergedSkeletonClass = ["smart-image__skeleton", skeletonClass].filter(Boolean).join(" ");
 const imageProps: LocalImageProps = {
   src,
   alt,
@@ -61,41 +59,6 @@ if (densities !== undefined) {
 }
 ---
 
-<div data-smart-image-root data-loaded="false" class={mergedWrapperClass} style={rootStyle}>
-  <div aria-hidden="true" class={mergedSkeletonClass}></div>
+<div class={mergedWrapperClass} style={rootStyle}>
   <Image {...imageProps} />
 </div>
-
-<script is:inline>
-  (() => {
-    const roots = Array.from(document.querySelectorAll("[data-smart-image-root]"));
-
-    const markLoaded = (root) => {
-      if (!(root instanceof HTMLElement)) {
-        return;
-      }
-      root.dataset.loaded = "true";
-    };
-
-    roots.forEach((root) => {
-      if (!(root instanceof HTMLElement) || root.dataset.smartImageReady === "true") {
-        return;
-      }
-
-      root.dataset.smartImageReady = "true";
-
-      const image = root.querySelector("img");
-      if (!(image instanceof HTMLImageElement)) {
-        return;
-      }
-
-      if (image.complete) {
-        markLoaded(root);
-        return;
-      }
-
-      image.addEventListener("load", () => markLoaded(root), { once: true });
-      image.addEventListener("error", () => markLoaded(root), { once: true });
-    });
-  })();
-</script>

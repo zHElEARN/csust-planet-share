@@ -8,13 +8,14 @@ const projectRoot = path.resolve(import.meta.dirname, "..");
 const sourceRoot = path.join(projectRoot, "assets/Apple");
 const outputRoot = path.join(projectRoot, "src/assets/Apple");
 
-const defaultQuality = 80;
+const defaultQuality = 92;
 const webpEffort = 6;
 
 const presets = {
   "Family.png": { width: 2048 },
   "AppIcon.png": { width: 640, height: 640 },
   "iPhone/*.png": { width: 1120 },
+  "iPhone Duo/*.png": { width: 1920, height: 1920 },
   "iPad/*.png": { width: 1920 },
   "Mac/*.png": { width: 1920 },
 };

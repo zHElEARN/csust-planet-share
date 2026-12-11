@@ -27,10 +27,10 @@ const isMatomoEnabled = Boolean(matomoHost && matomoSiteId);
 <html lang="zh-CN" class="h-full">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f5f5f7" />
+    <meta name="theme-color" content="#ffffff" />
     {googleSiteVerification && <meta name="google-site-verification" content={googleSiteVerification} />}
     {msSiteVerification && <meta name="msvalidate.01" content={msSiteVerification} />}
     {baiduSiteVerification && <meta name="baidu-site-verification" content={baiduSiteVerification} />}
@@ -55,7 +55,7 @@ const isMatomoEnabled = Boolean(matomoHost && matomoSiteId);
           const resolvedTheme = preference === "system" ? (mediaQuery.matches ? "dark" : "light") : preference;
           root.dataset.themePreference = preference;
           root.dataset.theme = resolvedTheme;
-          metaThemeColor?.setAttribute("content", resolvedTheme === "dark" ? "#000000" : "#f5f5f7");
+          metaThemeColor?.setAttribute("content", resolvedTheme === "dark" ? "#000000" : "#ffffff");
         };
         applyTheme(getStoredPreference());
       })();
@@ -63,65 +63,74 @@ const isMatomoEnabled = Boolean(matomoHost && matomoSiteId);
   </head>
   <body class="apple-page min-h-screen antialiased">
     <div class="flex min-h-screen flex-col">
-      <header class="fixed inset-x-0 top-0 z-50 px-5 pt-4 sm:px-8 sm:pt-6 lg:px-10">
-        <div data-topbar-shell data-topbar-expanded="false" class="apple-nav-surface mx-auto grid min-h-16 w-full max-w-[54rem] grid-cols-[auto_1fr_auto] grid-rows-[3rem_auto] items-center rounded-[2rem] border px-4 py-2 transition-[padding,row-gap] duration-300 sm:px-5 md:grid-rows-1 md:rounded-full md:px-6 md:py-0">
-          <a href="/" class="col-start-1 row-start-1 inline-flex min-w-0 items-center gap-3">
-            <SmartImage src={appIconImage} alt="云岭星球 Logo" width={40} height={40} densities={[1.5, 2, 3]} priority wrapperClass="h-10 w-10 shrink-0" imageClass="h-full w-full object-contain" radiusClass="" skeletonClass="bg-[color-mix(in_srgb,var(--image-skeleton-base)_92%,transparent)]" />
-            <span class="truncate text-lg font-semibold tracking-tight sm:text-xl">云岭星球</span>
+      <header class="apple-nav-bar fixed inset-x-0 top-0 z-50" data-topbar-shell data-topbar-expanded="false">
+        <div class="mx-auto flex h-12 w-full max-w-[1080px] items-center justify-between gap-3 px-4 sm:h-[52px] sm:px-6">
+          <a href="/" class="inline-flex min-w-0 shrink-0 items-center gap-2.5">
+            <SmartImage src={appIconImage} alt="云岭星球 Logo" width={28} height={28} densities={[2, 3]} priority wrapperClass="h-7 w-7 shrink-0" imageClass="h-full w-full object-contain" radiusClass="rounded-[6px]" />
+            <span class="truncate text-[17px] font-semibold tracking-tight text-[var(--page-text)]">云岭星球</span>
           </a>
+
           {
             hasHeaderNav && (
-              <div id="topbar-nav-panel" data-topbar-nav-panel class="col-span-3 row-start-2 min-w-0 md:col-span-1 md:col-start-2 md:row-start-1 md:flex md:justify-center">
+              <div class="hidden min-w-0 items-center justify-center md:flex">
                 <slot name="header-nav" />
               </div>
             )
           }
+
           {
             hasHeaderActions && (
-              <div class="col-start-3 row-start-1 flex shrink-0 items-center justify-end gap-2">
+              <div class="flex shrink-0 items-center justify-end gap-2">
                 <slot name="header-actions" />
               </div>
             )
           }
         </div>
+
+        {
+          hasHeaderNav && (
+            <div id="topbar-nav-panel" data-topbar-nav-panel hidden class="border-t border-[var(--nav-border)] px-4 pb-3 pt-2 md:hidden">
+              <slot name="header-nav-mobile" />
+            </div>
+          )
+        }
       </header>
 
-      <main class="flex min-h-0 flex-1 flex-col pt-20 sm:pt-24">
+      <main class="flex min-h-0 flex-1 flex-col pt-12 sm:pt-[52px]">
         <slot />
       </main>
 
-      <footer class="apple-footer py-14 text-sm">
-        <div class="mx-auto grid w-full max-w-[90rem] grid-cols-2 gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)_minmax(0,0.85fr)_minmax(0,0.7fr)] lg:gap-12">
-          <div class="col-span-2 max-w-xl lg:col-span-1">
-            <p class="text-sm font-semibold text-[var(--color-blue)]">{footerBrand.eyebrow}</p>
-            <div class="mt-5 flex items-center gap-4">
-              <SmartImage src={footerBrand.iconSrc} alt={footerBrand.iconAlt} width={48} height={48} densities={[1.5, 2, 3]} wrapperClass="h-12 w-12 shrink-0" imageClass="h-full w-full object-cover" radiusClass="" skeletonClass="bg-[color-mix(in_srgb,var(--image-skeleton-base)_92%,transparent)]" />
-              <p class="text-2xl font-semibold tracking-tight text-[var(--page-text)]">{footerBrand.title}</p>
+      <footer class="apple-footer py-12 text-xs sm:py-14 sm:text-[13px]">
+        <div class="mx-auto grid w-full max-w-[1080px] grid-cols-2 gap-x-8 gap-y-10 px-5 sm:px-6 lg:grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,0.8fr))] lg:gap-12">
+          <div class="col-span-2 max-w-md lg:col-span-1">
+            <div class="flex items-center gap-3">
+              <SmartImage src={footerBrand.iconSrc} alt={footerBrand.iconAlt} width={36} height={36} densities={[2, 3]} wrapperClass="h-9 w-9 shrink-0" imageClass="h-full w-full object-cover" radiusClass="rounded-[8px]" />
+              <p class="text-base font-semibold tracking-tight text-[var(--page-text)]">{footerBrand.title}</p>
             </div>
-            <p class="mt-4 leading-7 text-[var(--page-muted)]">{footerBrand.description}</p>
-            <div class="mt-6 space-y-2 text-[var(--page-soft)]">
+            <p class="mt-4 leading-6 text-[var(--page-muted)]">{footerBrand.description}</p>
+            <div class="mt-4 space-y-1 text-[var(--page-soft)]">
               {footerBrand.legalLines.map((line) => <p>{line}</p>)}
             </div>
           </div>
 
           <div>
-            <p class="text-sm font-semibold text-[var(--page-soft)]">iOS 端</p>
-            <ul class="mt-5 space-y-3">
+            <p class="font-semibold text-[var(--page-text)]">iOS 端</p>
+            <ul class="mt-3.5 space-y-2.5 text-[var(--page-muted)]">
               {
                 iosPrimaryLinks.map((link) => (
                   <li>
-                    <a href={link.href} class="transition-colors duration-200 hover:text-[var(--page-text)]">
+                    <a href={link.href} class="hover:text-[var(--page-text)] hover:underline">
                       {link.label}
                     </a>
                   </li>
                 ))
               }
             </ul>
-            <ul class="mt-5 space-y-3 border-t border-[var(--footer-border)] pt-5">
+            <ul class="mt-4 space-y-2.5 border-t border-[var(--footer-border)] pt-4 text-[var(--page-muted)]">
               {
                 iosSourceLinks.map((link) => (
                   <li>
-                    <a href={link.href} class="transition-colors duration-200 hover:text-[var(--page-text)]">
+                    <a href={link.href} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--page-text)] hover:underline">
                       {link.label}
                     </a>
                   </li>
@@ -131,23 +140,23 @@ const isMatomoEnabled = Boolean(matomoHost && matomoSiteId);
           </div>
 
           <div>
-            <p class="text-sm font-semibold text-[var(--page-soft)]">Android 端</p>
-            <ul class="mt-5 space-y-3">
+            <p class="font-semibold text-[var(--page-text)]">Android 端</p>
+            <ul class="mt-3.5 space-y-2.5 text-[var(--page-muted)]">
               {
                 androidPrimaryLinks.map((link) => (
                   <li>
-                    <a href={link.href} data-android-download-link={link.label === "Android 下载" ? "true" : undefined} class="transition-colors duration-200 hover:text-[var(--page-text)]">
+                    <a href={link.href} data-android-download-link={link.label === "Android 下载" ? "true" : undefined} class="hover:text-[var(--page-text)] hover:underline">
                       {link.label}
                     </a>
                   </li>
                 ))
               }
             </ul>
-            <ul class="mt-5 space-y-3 border-t border-[var(--footer-border)] pt-5">
+            <ul class="mt-4 space-y-2.5 border-t border-[var(--footer-border)] pt-4 text-[var(--page-muted)]">
               {
                 androidSourceLinks.map((link) => (
                   <li>
-                    <a href={link.href} class="transition-colors duration-200 hover:text-[var(--page-text)]">
+                    <a href={link.href} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--page-text)] hover:underline">
                       {link.label}
                     </a>
                   </li>
@@ -157,12 +166,12 @@ const isMatomoEnabled = Boolean(matomoHost && matomoSiteId);
           </div>
 
           <div class="col-span-2 lg:col-span-1">
-            <p class="text-sm font-semibold text-[var(--page-soft)]">社区</p>
-            <ul class="mt-5 space-y-3">
+            <p class="font-semibold text-[var(--page-text)]">社区</p>
+            <ul class="mt-3.5 space-y-2.5 text-[var(--page-muted)]">
               {
                 communityLinks.map((link) => (
                   <li>
-                    <a href={link.href} class="transition-colors duration-200 hover:text-[var(--page-text)]">
+                    <a href={link.href} class="hover:text-[var(--page-text)] hover:underline">
                       {link.label}
                     </a>
                   </li>
@@ -171,17 +180,30 @@ const isMatomoEnabled = Boolean(matomoHost && matomoSiteId);
             </ul>
           </div>
 
-          <div class="col-span-2 flex flex-col items-start gap-3 border-t border-[var(--footer-border)] pt-8 lg:col-span-4 lg:flex-row lg:items-center lg:justify-between">
-            <p class="text-sm text-[var(--page-soft)]">外观</p>
+          <div class="col-span-2 flex flex-col items-start gap-3 border-t border-[var(--footer-border)] pt-7 sm:flex-row sm:items-center sm:justify-between lg:col-span-4">
+            <p class="text-xs text-[var(--page-soft)]">外观</p>
             <div class="apple-pill-switcher" role="group" aria-label="外观切换">
-              <button type="button" class="apple-pill-switcher__button" data-theme-toggle="light">浅色</button>
-              <button type="button" class="apple-pill-switcher__button" data-theme-toggle="dark">深色</button>
-              <button type="button" class="apple-pill-switcher__button" data-theme-toggle="system">跟随系统</button>
+              <button type="button" class="apple-pill-switcher__button !min-w-[3.75rem] !px-3 !py-1.5 !text-xs" data-theme-toggle="light">浅色</button>
+              <button type="button" class="apple-pill-switcher__button !min-w-[3.75rem] !px-3 !py-1.5 !text-xs" data-theme-toggle="dark">深色</button>
+              <button type="button" class="apple-pill-switcher__button !min-w-[4.5rem] !px-3 !py-1.5 !text-xs" data-theme-toggle="system">跟随系统</button>
             </div>
           </div>
         </div>
       </footer>
     </div>
+
+    <div id="inapp-browser-tip" hidden class="fixed inset-0 z-[60] flex items-end justify-center bg-black/50 p-4 sm:items-center" role="dialog" aria-modal="true" aria-labelledby="inapp-browser-tip-title">
+      <div class="w-full max-w-sm rounded-[24px] bg-[var(--section-white-bg)] p-6 text-left text-[var(--page-text)]">
+        <p class="text-xs font-medium text-[var(--color-blue)]">打开方式提示</p>
+        <h2 id="inapp-browser-tip-title" class="mt-1.5 text-lg font-semibold tracking-tight">在默认浏览器中打开更顺畅</h2>
+        <p class="mt-2.5 text-sm leading-6 text-[var(--page-muted)]">微信或 QQ 内置浏览器可能会拦截商店跳转或安装包下载。请点击右上角「···」，选择「在 Safari / 默认浏览器中打开」。</p>
+        <div class="mt-5 flex flex-col gap-2.5">
+          <a id="inapp-browser-continue" href="#" target="_blank" rel="noopener noreferrer" class="apple-button apple-button--primary w-full text-sm">继续尝试跳转</a>
+          <button type="button" id="inapp-browser-close" class="w-full rounded-full py-2.5 text-sm font-medium text-[var(--page-muted)] hover:text-[var(--page-text)]">我知道了</button>
+        </div>
+      </div>
+    </div>
+
     <script is:inline>
       (() => {
         const storageKey = "csust-theme-mode";
@@ -202,7 +224,7 @@ const isMatomoEnabled = Boolean(matomoHost && matomoSiteId);
           const resolvedTheme = resolveTheme(preference);
           root.dataset.themePreference = preference;
           root.dataset.theme = resolvedTheme;
-          metaThemeColor?.setAttribute("content", resolvedTheme === "dark" ? "#000000" : "#f5f5f7");
+          metaThemeColor?.setAttribute("content", resolvedTheme === "dark" ? "#000000" : "#ffffff");
           syncButtons(preference);
           if (!persist) {
             return;
@@ -237,48 +259,40 @@ const isMatomoEnabled = Boolean(matomoHost && matomoSiteId);
         } else {
           mediaQuery.addListener(handleSystemChange);
         }
+
+        const isInAppBrowser = /micromessenger|qq\//i.test(navigator.userAgent);
+        const tipModal = document.getElementById("inapp-browser-tip");
+        const tipContinue = document.getElementById("inapp-browser-continue");
+        const tipClose = document.getElementById("inapp-browser-close");
+
+        if (isInAppBrowser && tipModal instanceof HTMLElement && tipContinue instanceof HTMLAnchorElement) {
+          const closeModal = () => {
+            tipModal.hidden = true;
+          };
+
+          document.addEventListener("click", (event) => {
+            const target = event.target instanceof Element ? event.target.closest("a[data-external-download]") : null;
+            if (!(target instanceof HTMLAnchorElement)) {
+              return;
+            }
+            const href = target.getAttribute("href");
+            if (!href || href === "#") {
+              return;
+            }
+            event.preventDefault();
+            tipContinue.href = href;
+            tipModal.hidden = false;
+          });
+
+          tipClose?.addEventListener("click", closeModal);
+          tipContinue.addEventListener("click", closeModal);
+          tipModal.addEventListener("click", (event) => {
+            if (event.target === tipModal) {
+              closeModal();
+            }
+          });
+        }
       })();
     </script>
   </body>
 </html>
-
-<style>
-  [data-topbar-shell] {
-    row-gap: 0;
-  }
-
-  [data-topbar-nav-panel] {
-    max-height: 0;
-    overflow: hidden;
-    opacity: 0;
-    pointer-events: none;
-    visibility: hidden;
-    transition:
-      max-height 240ms ease,
-      opacity 180ms ease;
-  }
-
-  @media (max-width: 767px) {
-    [data-topbar-shell][data-topbar-expanded="true"] {
-      row-gap: 0.75rem;
-      padding-bottom: 1rem;
-    }
-
-    [data-topbar-shell][data-topbar-expanded="true"] [data-topbar-nav-panel] {
-      max-height: 20rem;
-      opacity: 1;
-      pointer-events: auto;
-      visibility: visible;
-    }
-  }
-
-  @media (min-width: 768px) {
-    [data-topbar-nav-panel] {
-      max-height: none;
-      overflow: visible;
-      opacity: 1;
-      pointer-events: auto;
-      visibility: visible;
-    }
-  }
-</style>

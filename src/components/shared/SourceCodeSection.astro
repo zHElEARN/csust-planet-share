@@ -1,78 +1,56 @@
 ---
-import { CodeXml, ExternalLink, Server, Smartphone } from "@lucide/astro";
-import { siAndroid, siGithub, siSwift } from "simple-icons";
 import type { PlatformKind, SourceOrganization, SourceProject } from "../../data/shared";
 
 interface Props {
-  platform: PlatformKind;
+  platform?: PlatformKind;
   sectionId: string;
-  organization: SourceOrganization;
+  organization?: SourceOrganization;
   projects: readonly SourceProject[];
-  descriptionSuffix: string;
+  description?: string;
+  descriptionSuffix?: string;
   title?: string;
+  tone?: "white" | "light";
 }
 
-const { platform, sectionId, organization, projects, descriptionSuffix, title = "源代码" } = Astro.props as Props;
-
-const isIOS = platform === "ios";
+const { sectionId, organization, projects, description, descriptionSuffix, title = "开放源代码", tone = "light" } = Astro.props as Props;
+const sectionToneClass = tone === "white" ? "apple-section--white" : "apple-section--light";
 ---
 
-<section id={sectionId} class="apple-section apple-section--light w-full scroll-mt-28 py-20 md:py-28 sm:scroll-mt-32">
+<section id={sectionId} class:list={["apple-section w-full scroll-mt-14 py-20 sm:py-24", sectionToneClass]}>
   <div class="apple-section__inner">
-    <div class="mb-14 text-center md:mb-16">
-      <h2 class="apple-section-title text-3xl md:text-5xl">{title}</h2>
-      <p class="apple-body apple-body--muted mx-auto mt-5 max-w-2xl text-lg md:text-xl">
-        来自
-        <a href={organization.href} target="_blank" rel="noopener noreferrer" class="apple-link mx-1 inline-flex items-center gap-1 font-medium hover:underline">
-          {organization.name}
-          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true">
-            <path d={siGithub.path}></path>
-          </svg>
-        </a>
-        {descriptionSuffix}
-      </p>
-    </div>
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,260px)_minmax(0,1fr)] md:gap-14">
+      <div>
+        <h2 class="apple-section-title">{title}</h2>
+        {
+          description ? (
+            <p class="apple-body apple-body--muted mt-3 text-[15px] sm:text-base">{description}</p>
+          ) : organization && descriptionSuffix ? (
+            <p class="apple-body apple-body--muted mt-3 text-[15px] sm:text-base">
+              来自
+              <a href={organization.href} target="_blank" rel="noopener noreferrer" class="apple-link mx-1 font-medium">
+                {organization.name}
+              </a>
+              {descriptionSuffix}
+            </p>
+          ) : null
+        }
+      </div>
 
-    <div class="apple-card-grid apple-card-grid--three gap-6">
-      {
-        projects.map((project) => (
-          <a href={project.href} target="_blank" rel="noopener noreferrer" class="apple-card group rounded-3xl p-6">
-            {project.icon === "client" ? (
-              isIOS ? (
-                <div class="mb-4 inline-flex rounded-2xl bg-[var(--control-bg)] p-3">
-                  <Smartphone class="h-7 w-7 text-[var(--color-blue)]" aria-hidden="true" />
-                </div>
-              ) : (
-                <div class="mb-4 inline-flex rounded-2xl bg-[var(--control-bg)] p-3">
-                  <svg viewBox="0 0 24 24" class="h-7 w-7 text-[var(--color-blue)]" fill="currentColor" aria-hidden="true">
-                    <path d={siAndroid.path} />
-                  </svg>
-                </div>
-              )
-            ) : project.icon === "backend" ? (
-              <div class="mb-4 inline-flex rounded-2xl bg-[var(--control-bg)] p-3">
-                <Server class="h-7 w-7 text-[var(--color-blue)]" aria-hidden="true" />
+      <div class="divide-y divide-[var(--border-light)] border-y border-[var(--border-light)]">
+        {
+          projects.map((project) => (
+            <a href={project.href} target="_blank" rel="noopener noreferrer" class="group flex flex-col gap-2 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:py-6">
+              <div class="min-w-0">
+                <h3 class="text-base font-semibold tracking-tight text-[var(--page-text)] sm:text-lg">{project.title}</h3>
+                <p class="mt-1 text-[15px] leading-relaxed text-[var(--page-muted)]">{project.description}</p>
               </div>
-            ) : isIOS ? (
-              <div class="mb-4 inline-flex rounded-2xl bg-[var(--control-bg)] p-3">
-                <svg viewBox="0 0 24 24" class="h-7 w-7 text-[var(--color-blue)]" fill="currentColor" aria-hidden="true">
-                  <path d={siSwift.path} />
-                </svg>
-              </div>
-            ) : (
-              <div class="mb-4 inline-flex rounded-2xl bg-[var(--control-bg)] p-3">
-                <CodeXml class="h-7 w-7 text-[var(--color-blue)]" aria-hidden="true" />
-              </div>
-            )}
-            <h3 class="apple-title-3 text-xl">{project.title}</h3>
-            <p class="apple-body apple-body--muted mt-2">{project.description}</p>
-            <span class="apple-link mt-5 inline-flex items-center gap-1 text-sm font-medium">
-              查看项目
-              <ExternalLink class="h-4 w-4" aria-hidden="true" />
-            </span>
-          </a>
-        ))
-      }
+              <span class="apple-link shrink-0 text-[15px] font-medium group-hover:underline">
+                GitHub <span aria-hidden="true">›</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
     </div>
   </div>
 </section>

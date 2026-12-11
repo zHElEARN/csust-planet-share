@@ -1,32 +1,31 @@
 ---
-import { ChevronDown } from "@lucide/astro";
 import { appIconImage } from "../../data/assets";
 import { heroSectionId, installOptionsSectionId } from "../../data/android";
 import SmartImage from "../shared/SmartImage.astro";
 ---
 
-<section id={heroSectionId} class="apple-section apple-section--light text-center">
+<section id={heroSectionId} class="apple-section apple-section--white scroll-mt-14 text-center">
   <div class="apple-section__inner apple-hero">
-    <div class="flex w-full max-w-6xl flex-col items-center">
-      <SmartImage
-        src={appIconImage}
-        alt="云岭星球 Android 图标"
-        width={192}
-        height={192}
-        densities={[1.5, 2, 3]}
-        priority
-        wrapperClass="h-32 w-32 sm:h-40 sm:w-40"
-        imageClass="h-full w-full object-contain"
-        radiusClass="rounded-[1.75rem]"
-        skeletonClass="bg-[color-mix(in_srgb,var(--image-skeleton-base)_90%,transparent)]"
-      />
-      <h1 class="apple-display mt-8 flex flex-wrap items-baseline justify-center gap-x-4 gap-y-2 sm:gap-x-5">
-        <span>云岭星球</span>
-      </h1>
-      <p class="apple-body apple-body--muted mt-5 max-w-3xl text-xl sm:text-2xl">课表、成绩、电量与校园工具</p>
-      <a id="hero-install-cta" href={`#${installOptionsSectionId}`} data-smooth-scroll class="apple-button apple-button--primary mt-10 px-10 text-lg font-semibold">
-        立即安装
-        <ChevronDown class="h-6 w-6" aria-hidden="true" />
+    <SmartImage
+      src={appIconImage}
+      alt="云岭星球 Android 图标"
+      width={160}
+      height={160}
+      densities={[2, 3]}
+      priority
+      wrapperClass="h-28 w-28 sm:h-36 sm:w-36"
+      imageClass="h-full w-full object-contain"
+      radiusClass="rounded-[1.75rem]"
+    />
+    <p class="mt-6 text-sm font-medium text-[var(--page-muted)] sm:text-base">云岭星球 for Android</p>
+    <h1 class="apple-display mt-2">云岭星球</h1>
+    <p class="apple-body apple-body--muted mt-4 max-w-xl text-balance text-base sm:text-xl">课表、成绩、电量与校园日常</p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+      <a id="hero-install-cta" href={`#${installOptionsSectionId}`} class="apple-button apple-button--primary px-7 text-base">
+        立即下载
+      </a>
+      <a href="/ios" class="apple-link inline-flex items-center gap-0.5 text-base font-normal">
+        查看 iOS 版 <span aria-hidden="true">›</span>
       </a>
     </div>
   </div>

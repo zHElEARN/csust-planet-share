@@ -3,17 +3,35 @@ import { Menu, X } from "@lucide/astro";
 
 interface Props {
   installSectionId: string;
+  ctaHref?: string;
+  ctaExternal?: boolean;
   label?: string;
 }
 
-const { installSectionId, label = "立即安装" } = Astro.props as Props;
+const { installSectionId, ctaHref, ctaExternal = false, label = "获取" } = Astro.props as Props;
+const resolvedHref = ctaHref ?? `#${installSectionId}`;
 ---
 
-<a id="topbar-install-cta" href={`#${installSectionId}`} data-smooth-scroll aria-label={label} tabindex="-1" class="apple-button apple-button--primary pointer-events-none h-10 px-4 text-sm font-semibold opacity-0 transition-opacity duration-300 ease-out sm:h-11 sm:px-5 sm:text-base">
+<a
+  id="topbar-install-cta"
+  href={resolvedHref}
+  data-external-download={ctaExternal ? "true" : undefined}
+  target={ctaExternal ? "_blank" : undefined}
+  rel={ctaExternal ? "noopener noreferrer" : undefined}
+  class="apple-button apple-button--primary apple-button--sm"
+>
   {label}
 </a>
-<button type="button" id="topbar-menu-toggle" data-topbar-menu-toggle aria-controls="topbar-nav-panel" aria-expanded="false" aria-label="展开导航菜单" class="inline-flex h-10 w-10 items-center justify-center rounded-[999px] border border-[var(--nav-border)] bg-[var(--control-bg)] text-[var(--nav-text)] md:hidden sm:h-11 sm:w-11">
-  <Menu data-topbar-menu-icon="open" class="h-4 w-4" stroke-width={1.8} />
-  <X data-topbar-menu-icon="close" class="hidden h-4 w-4" stroke-width={1.8} />
+<button
+  type="button"
+  id="topbar-menu-toggle"
+  data-topbar-menu-toggle
+  aria-controls="topbar-nav-panel"
+  aria-expanded="false"
+  aria-label="展开导航菜单"
+  class="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--nav-text)] hover:text-[var(--nav-text-active)] md:hidden"
+>
+  <Menu data-topbar-menu-icon="open" class="h-[18px] w-[18px]" stroke-width={1.75} />
+  <X data-topbar-menu-icon="close" class="hidden h-[18px] w-[18px]" stroke-width={1.75} />
   <span class="sr-only">导航菜单</span>
 </button>

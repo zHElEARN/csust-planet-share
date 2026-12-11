@@ -14,3 +14,4 @@ export const getAppleImage = (path: string) => {
 
 export const appIconImage = getAppleImage("AppIcon.webp");
 export const familyImage = getAppleImage("Family.webp");
+export const iphoneHeroImage = getAppleImage("iPhone/1.webp");

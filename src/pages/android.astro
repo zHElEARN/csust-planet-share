@@ -2,16 +2,24 @@
 import AndroidHeroSection from "../components/android/AndroidHeroSection.astro";
 import AndroidPageScripts from "../components/android/AndroidPageScripts.astro";
 import InstallOptionsSection from "../components/shared/InstallOptionsSection.astro";
-import JoinUsSection from "../components/shared/JoinUsSection.astro";
 import PlatformPageLayout from "../components/shared/PlatformPageLayout.astro";
 import SourceCodeSection from "../components/shared/SourceCodeSection.astro";
-import { createInstallOptions, installOptionsSectionId, joinUsFormUrl, joinUsSectionId, pageDescription, pageSections, pageTitle, sourceCodeSectionId, sourceOrganization, sourceProjects } from "../data/android";
+import { createInstallOptions, installOptionsSectionId, pageDescription, pageSections, pageTitle, sourceCodeSectionId, sourceProjects } from "../data/android";
 ---
 
-<PlatformPageLayout title={pageTitle} description={pageDescription} sections={pageSections} installSectionId={installOptionsSectionId}>
+<PlatformPageLayout title={pageTitle} description={pageDescription} sections={pageSections} installSectionId={installOptionsSectionId} topbarCtaLabel="下载">
   <AndroidHeroSection />
-  <InstallOptionsSection sectionId={installOptionsSectionId} options={createInstallOptions("#")} />
-  <SourceCodeSection platform="android" sectionId={sourceCodeSectionId} organization={sourceOrganization} projects={sourceProjects} descriptionSuffix="组织下的开源项目。" />
-  <JoinUsSection sectionId={joinUsSectionId} formUrl={joinUsFormUrl} />
+  <InstallOptionsSection
+    sectionId={installOptionsSectionId}
+    options={createInstallOptions("#")}
+    secondaryLink={{
+      title: "iOS、iPadOS 与 macOS 版",
+      description: "前往 Apple 页面，通过 App Store 或 TestFlight 安装。",
+      href: "/ios",
+      ctaLabel: "前往 Apple 版",
+    }}
+    tone="light"
+  />
+  <SourceCodeSection platform="android" sectionId={sourceCodeSectionId} projects={sourceProjects} description="基于 MIT 协议开源。" tone="white" />
   <AndroidPageScripts />
 </PlatformPageLayout>
