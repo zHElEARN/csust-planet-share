@@ -1,22 +1,27 @@
 ---
 import { Menu, X } from "@lucide/astro";
-import AppLayout from "../../layouts/AppLayout.astro";
-import { installOptionsSectionId, type PageSection } from "../../data/site";
+import AppLayout from "./AppLayout.astro";
+import { installOptionsSectionId, sourceCodeSectionId } from "../data/site";
 
 interface Props {
   title: string;
   description: string;
-  sections: readonly PageSection[];
-  topbarCtaHref?: string;
 }
 
-const { title, description, sections, topbarCtaHref = `/#${installOptionsSectionId}` } = Astro.props;
+const { title, description } = Astro.props;
+const isHome = Astro.url.pathname === "/";
+const navSections = [
+  { label: "概览", href: isHome ? "#home" : "/" },
+  { label: "功能一览", href: "/features" },
+  { label: "开源", href: isHome ? `#${sourceCodeSectionId}` : `/#${sourceCodeSectionId}` },
+];
+const topbarCtaHref = isHome ? `#${installOptionsSectionId}` : `/#${installOptionsSectionId}`;
 ---
 
 <AppLayout title={title} description={description}>
   <nav slot="header-nav" aria-label="页面导航" class="flex items-center gap-5">
     {
-      sections.map((section) => (
+      navSections.map((section) => (
         <a href={section.href} class="apple-nav-link text-[13px] font-normal">
           {section.label}
         </a>
@@ -26,7 +31,7 @@ const { title, description, sections, topbarCtaHref = `/#${installOptionsSection
 
   <nav slot="header-nav-mobile" aria-label="移动端页面导航" class="flex flex-col gap-0.5">
     {
-      sections.map((section) => (
+      navSections.map((section) => (
         <a href={section.href} data-topbar-menu-link class="apple-nav-link rounded-xl px-3 py-2.5 text-sm font-normal hover:bg-[var(--control-bg)]">
           {section.label}
         </a>
@@ -46,7 +51,6 @@ const { title, description, sections, topbarCtaHref = `/#${installOptionsSection
     >
       <Menu data-topbar-menu-icon="open" class="h-[18px] w-[18px]" stroke-width={1.75} />
       <X data-topbar-menu-icon="close" class="hidden h-[18px] w-[18px]" stroke-width={1.75} />
-      <span class="sr-only">导航菜单</span>
     </button>
   </Fragment>
 
@@ -54,7 +58,7 @@ const { title, description, sections, topbarCtaHref = `/#${installOptionsSection
 </AppLayout>
 
 <script>
-  import { initPlatformPage } from "../../scripts/shared/platform-page";
+  import { initPlatformPage } from "../scripts/platform-page";
 
   initPlatformPage();
 </script>

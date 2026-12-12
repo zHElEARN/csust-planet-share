@@ -1,13 +1,12 @@
 ---
-import FeatureShowcaseSection from "../components/shared/FeatureShowcaseSection.astro";
-import PlatformPageLayout from "../components/shared/PlatformPageLayout.astro";
-import { installOptionsSectionId, subpageNavSections } from "../data/site";
+import FeatureShowcaseSection from "../components/FeatureShowcaseSection.astro";
+import PlatformPageLayout from "../layouts/PlatformPageLayout.astro";
+import { installOptionsSectionId } from "../data/site";
 ---
 
 <PlatformPageLayout
   title="功能一览 | 云岭星球"
   description="浏览云岭星球在 iPhone、iPhone Duo、iPad、Mac 以及 Android 手机与平板上的完整界面与功能。"
-  sections={subpageNavSections}
 >
   <FeatureShowcaseSection />
 

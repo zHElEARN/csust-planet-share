@@ -1,10 +1,10 @@
 ---
 import { Image } from "astro:assets";
 import { ChevronLeft, ChevronRight } from "@lucide/astro";
-import { featurePlatforms, featureSlides } from "../../data/home";
+import { featurePlatforms, featureSlides } from "../data/features";
 ---
 
-<section data-feature-gallery class="apple-section apple-section--white scroll-mt-14 pt-12 sm:pt-16">
+<section data-feature-gallery class="apple-section apple-section--white pt-12 sm:pt-16">
   <div class="apple-section__inner">
     <div class="max-w-2xl">
       <h1 class="apple-section-title">功能一览</h1>
@@ -24,7 +24,6 @@ import { featurePlatforms, featureSlides } from "../../data/home";
                 role="tab"
                 data-gallery-platform-btn
                 data-platform={platform.id}
-                data-ecosystem={platform.ecosystem}
                 aria-selected={String(index === 0)}
                 class="apple-tab-button"
               >
@@ -63,7 +62,6 @@ import { featurePlatforms, featureSlides } from "../../data/home";
                     src={slide.image}
                     widths={platform.widths}
                     sizes={platform.sizes}
-                    format="webp"
                     alt={`${slide.title} - ${platform.label}`}
                     loading="lazy"
                     decoding="async"
@@ -94,7 +92,7 @@ import { featurePlatforms, featureSlides } from "../../data/home";
 </section>
 
 <script>
-  import { initFeatureShowcase } from "../../scripts/shared/feature-showcase";
+  import { initFeatureShowcase } from "../scripts/feature-showcase";
 
   initFeatureShowcase();
 </script>

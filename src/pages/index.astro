@@ -1,17 +1,15 @@
 ---
-import HomeHeroSection from "../components/home/HomeHeroSection.astro";
-import HomeHighlightsSection from "../components/home/HomeHighlightsSection.astro";
-import LinkListSection from "../components/shared/LinkListSection.astro";
-import PlatformPageLayout from "../components/shared/PlatformPageLayout.astro";
+import HomeHeroSection from "../components/HomeHeroSection.astro";
+import HomeHighlightsSection from "../components/HomeHighlightsSection.astro";
+import LinkListSection from "../components/LinkListSection.astro";
+import PlatformPageLayout from "../layouts/PlatformPageLayout.astro";
 import { installOptions, sourceProjects } from "../data/home";
-import { homeNavSections, installOptionsSectionId, sourceCodeSectionId } from "../data/site";
+import { installOptionsSectionId, sourceCodeSectionId } from "../data/site";
 ---
 
 <PlatformPageLayout
   title="云岭星球 | 课表、成绩、电量与校园日常"
   description="云岭星球官方下载页，原生支持 iPhone、iPad、Mac 与 Android 手机、平板。"
-  sections={homeNavSections}
-  topbarCtaHref={`#${installOptionsSectionId}`}
 >
   <HomeHeroSection />
   <HomeHighlightsSection />

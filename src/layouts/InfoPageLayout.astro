@@ -1,5 +1,4 @@
 ---
-import { subpageNavSections } from "../../data/site";
 import PlatformPageLayout from "./PlatformPageLayout.astro";
 
 interface Props {
@@ -12,7 +11,7 @@ interface Props {
 const { title, description, heading, lead } = Astro.props;
 ---
 
-<PlatformPageLayout title={title} description={description} sections={subpageNavSections}>
+<PlatformPageLayout title={title} description={description}>
   <section class="apple-section apple-section--white flex-1 py-12 pb-20 sm:py-16 sm:pb-24">
     <div class="apple-section__inner">
       <div class="mx-auto max-w-3xl">

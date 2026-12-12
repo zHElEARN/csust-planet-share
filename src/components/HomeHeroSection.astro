@@ -1,12 +1,17 @@
 ---
 import { Image } from "astro:assets";
-import { androidPhoneHeroImage, androidTabletHeroImage, appIconImage, familyImage, iphoneHeroImage } from "../../data/assets";
-import { installOptionsSectionId } from "../../data/site";
+import { appIconImage, getImage } from "../data/assets";
+import { installOptionsSectionId } from "../data/site";
+
+const familyImage = getImage("Apple/Family.webp");
+const iphoneHeroImage = getImage("Apple/iPhone/1.webp");
+const androidPhoneHeroImage = getImage("Android/Phone/01_overview.webp");
+const androidTabletHeroImage = getImage("Android/Tablet/01_overview.webp");
 ---
 
 <section id="home" class="apple-section apple-section--white scroll-mt-14">
   <div class="apple-section__inner flex flex-col items-center pb-14 pt-12 text-center sm:pb-20 sm:pt-20">
-    <Image src={appIconImage} alt="云岭星球 App 图标" width={64} height={64} densities={[2, 3]} priority class="h-14 w-14 rounded-[14px] object-contain sm:h-16 sm:w-16 sm:rounded-[16px]" />
+    <Image src={appIconImage} alt="云岭星球应用图标" width={64} height={64} densities={[2, 3]} priority class="h-14 w-14 rounded-[14px] object-contain sm:h-16 sm:w-16 sm:rounded-[16px]" />
 
     <h1 class="apple-display mt-5 max-w-3xl">云岭星球</h1>
 

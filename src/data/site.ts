@@ -1,10 +1,3 @@
-import { appIconImage } from "./assets";
-
-export type PageSection = {
-  label: string;
-  href: string;
-};
-
 export type LinkListItem = {
   title: string;
   description: string;
@@ -13,7 +6,7 @@ export type LinkListItem = {
   androidDownload?: boolean;
 };
 
-export type FooterLinkGroup = {
+type FooterLinkGroup = {
   title: string;
   links: readonly {
     label: string;
@@ -29,30 +22,6 @@ export const feedbackUrl = "https://my.feishu.cn/share/base/form/shrcnmYT0Hn0MEW
 
 export const installOptionsSectionId = "install-options";
 export const sourceCodeSectionId = "source-code";
-
-export const homeNavSections: readonly PageSection[] = [
-  { label: "概览", href: "#home" },
-  { label: "功能一览", href: "/features" },
-  { label: "开源", href: `#${sourceCodeSectionId}` },
-];
-
-export const subpageNavSections: readonly PageSection[] = [
-  { label: "概览", href: "/" },
-  { label: "功能一览", href: "/features" },
-  { label: "开源", href: `/#${sourceCodeSectionId}` },
-];
-
-export const footerBrand = {
-  iconSrc: appIconImage,
-  iconAlt: "云岭星球 App Icon",
-  title: "云岭星球",
-  description: "云岭星球为社区开发项目，并非长沙理工大学官方产品。长沙理工大学相关校名、校徽与标识权利归长沙理工大学所有。",
-  copyright: "© 2024-2026 CreaMakers",
-  icp: {
-    label: "湘ICP备2024091230号-2",
-    href: "https://beian.miit.gov.cn/",
-  },
-} as const;
 
 export const footerLinkGroups: readonly FooterLinkGroup[] = [
   {
