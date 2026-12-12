@@ -8,6 +8,8 @@
     "preview": "astro preview",
     "images:apple:optimize": "node scripts/optimize-apple-images.mjs --clean",
     "images:apple:optimize:incremental": "node scripts/optimize-apple-images.mjs",
+    "images:android:optimize": "node scripts/optimize-android-images.mjs --clean",
+    "images:android:optimize:incremental": "node scripts/optimize-android-images.mjs",
     "astro": "astro"
   },
   "dependencies": {

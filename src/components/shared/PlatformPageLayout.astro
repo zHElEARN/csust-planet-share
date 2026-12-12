@@ -12,11 +12,10 @@ interface Props {
   sections: readonly PageSection[];
   installSectionId: string;
   topbarCtaHref?: string;
-  topbarCtaExternal?: boolean;
   topbarCtaLabel?: string;
 }
 
-const { title, description, sections, installSectionId, topbarCtaHref, topbarCtaExternal = false, topbarCtaLabel = "获取" } = Astro.props as Props;
+const { title, description, sections, installSectionId, topbarCtaHref, topbarCtaLabel = "获取" } = Astro.props as Props;
 const pageUrl = Astro.url.href;
 const previewImageUrl = new URL(appIconImage.src, Astro.url).href;
 ---
@@ -25,7 +24,7 @@ const previewImageUrl = new URL(appIconImage.src, Astro.url).href;
   <PageHeadMeta slot="head" title={title} description={description} pageUrl={pageUrl} previewImageUrl={previewImageUrl} />
   <HeaderNav slot="header-nav" sections={sections} mode="desktop" />
   <HeaderNav slot="header-nav-mobile" sections={sections} mode="mobile" />
-  <TopbarInstallButton slot="header-actions" installSectionId={installSectionId} ctaHref={topbarCtaHref} ctaExternal={topbarCtaExternal} label={topbarCtaLabel} />
+  <TopbarInstallButton slot="header-actions" installSectionId={installSectionId} ctaHref={topbarCtaHref} label={topbarCtaLabel} />
 
   <slot />
 </AppLayout>

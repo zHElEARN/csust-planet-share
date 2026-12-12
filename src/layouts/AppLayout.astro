@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 import { appIconImage } from "../data/assets";
-import { androidSourceLinks, communityLinks, createAndroidPrimaryLinks, defaultLayoutDescription, defaultLayoutTitle, footerBrand, iosPrimaryLinks, iosSourceLinks } from "../data/app-layout";
+import { defaultLayoutDescription, defaultLayoutTitle, footerBrand, footerLinkGroups } from "../data/app-layout";
 import MatomoAnalytics from "../components/MatomoAnalytics.astro";
 import SmartImage from "../components/shared/SmartImage.astro";
 
@@ -13,7 +13,6 @@ interface Props {
 const { title = defaultLayoutTitle, description = defaultLayoutDescription } = Astro.props;
 const hasHeaderNav = Astro.slots.has("header-nav");
 const hasHeaderActions = Astro.slots.has("header-actions");
-const androidPrimaryLinks = createAndroidPrimaryLinks("#");
 const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 const msSiteVerification = import.meta.env.PUBLIC_MS_SITE_VERIFICATION;
 const baiduSiteVerification = import.meta.env.PUBLIC_BAIDU_SITE_VERIFICATION;
@@ -24,7 +23,7 @@ const matomoScriptUrl = import.meta.env.PUBLIC_MATOMO_SCRIPT_URL;
 const isMatomoEnabled = Boolean(matomoHost && matomoSiteId);
 ---
 
-<html lang="zh-CN" class="h-full">
+<html lang="zh-CN" data-ecosystem="apple" class="h-full">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -58,6 +57,7 @@ const isMatomoEnabled = Boolean(matomoHost && matomoSiteId);
           metaThemeColor?.setAttribute("content", resolvedTheme === "dark" ? "#000000" : "#ffffff");
         };
         applyTheme(getStoredPreference());
+        root.dataset.ecosystem = /android/i.test(navigator.userAgent) ? "android" : "apple";
       })();
     </script>
   </head>
@@ -108,80 +108,38 @@ const isMatomoEnabled = Boolean(matomoHost && matomoSiteId);
               <p class="text-base font-semibold tracking-tight text-[var(--page-text)]">{footerBrand.title}</p>
             </div>
             <p class="mt-4 leading-6 text-[var(--page-muted)]">{footerBrand.description}</p>
-            <div class="mt-4 space-y-1 text-[var(--page-soft)]">
-              {footerBrand.legalLines.map((line) => <p>{line}</p>)}
+          </div>
+
+          {
+            footerLinkGroups.map((group, index) => (
+              <div class={index === footerLinkGroups.length - 1 ? "col-span-2 lg:col-span-1" : undefined}>
+                <p class="font-semibold text-[var(--page-text)]">{group.title}</p>
+                <ul class="mt-3.5 space-y-2.5 text-[var(--page-muted)]">
+                  {group.links.map((link) => (
+                    <li>
+                      <a
+                        href={link.href}
+                        target={link.external ? "_blank" : undefined}
+                        rel={link.external ? "noopener noreferrer" : undefined}
+                        data-android-download-link={link.androidDownload ? "true" : undefined}
+                        class="hover:text-[var(--page-text)] hover:underline"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+
+          <div class="col-span-2 flex flex-col items-start gap-4 border-t border-[var(--footer-border)] pt-7 sm:flex-row sm:items-center sm:justify-between lg:col-span-4">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--page-soft)]">
+              <p>{footerBrand.copyright}</p>
+              <a href={footerBrand.icp.href} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--page-text)] hover:underline">
+                {footerBrand.icp.label}
+              </a>
             </div>
-          </div>
-
-          <div>
-            <p class="font-semibold text-[var(--page-text)]">iOS 端</p>
-            <ul class="mt-3.5 space-y-2.5 text-[var(--page-muted)]">
-              {
-                iosPrimaryLinks.map((link) => (
-                  <li>
-                    <a href={link.href} class="hover:text-[var(--page-text)] hover:underline">
-                      {link.label}
-                    </a>
-                  </li>
-                ))
-              }
-            </ul>
-            <ul class="mt-4 space-y-2.5 border-t border-[var(--footer-border)] pt-4 text-[var(--page-muted)]">
-              {
-                iosSourceLinks.map((link) => (
-                  <li>
-                    <a href={link.href} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--page-text)] hover:underline">
-                      {link.label}
-                    </a>
-                  </li>
-                ))
-              }
-            </ul>
-          </div>
-
-          <div>
-            <p class="font-semibold text-[var(--page-text)]">Android 端</p>
-            <ul class="mt-3.5 space-y-2.5 text-[var(--page-muted)]">
-              {
-                androidPrimaryLinks.map((link) => (
-                  <li>
-                    <a href={link.href} data-android-download-link={link.label === "Android 下载" ? "true" : undefined} class="hover:text-[var(--page-text)] hover:underline">
-                      {link.label}
-                    </a>
-                  </li>
-                ))
-              }
-            </ul>
-            <ul class="mt-4 space-y-2.5 border-t border-[var(--footer-border)] pt-4 text-[var(--page-muted)]">
-              {
-                androidSourceLinks.map((link) => (
-                  <li>
-                    <a href={link.href} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--page-text)] hover:underline">
-                      {link.label}
-                    </a>
-                  </li>
-                ))
-              }
-            </ul>
-          </div>
-
-          <div class="col-span-2 lg:col-span-1">
-            <p class="font-semibold text-[var(--page-text)]">社区</p>
-            <ul class="mt-3.5 space-y-2.5 text-[var(--page-muted)]">
-              {
-                communityLinks.map((link) => (
-                  <li>
-                    <a href={link.href} class="hover:text-[var(--page-text)] hover:underline">
-                      {link.label}
-                    </a>
-                  </li>
-                ))
-              }
-            </ul>
-          </div>
-
-          <div class="col-span-2 flex flex-col items-start gap-3 border-t border-[var(--footer-border)] pt-7 sm:flex-row sm:items-center sm:justify-between lg:col-span-4">
-            <p class="text-xs text-[var(--page-soft)]">外观</p>
             <div class="apple-pill-switcher" role="group" aria-label="外观切换">
               <button type="button" class="apple-pill-switcher__button !min-w-[3.75rem] !px-3 !py-1.5 !text-xs" data-theme-toggle="light">浅色</button>
               <button type="button" class="apple-pill-switcher__button !min-w-[3.75rem] !px-3 !py-1.5 !text-xs" data-theme-toggle="dark">深色</button>
@@ -190,18 +148,6 @@ const isMatomoEnabled = Boolean(matomoHost && matomoSiteId);
           </div>
         </div>
       </footer>
-    </div>
-
-    <div id="inapp-browser-tip" hidden class="fixed inset-0 z-[60] flex items-end justify-center bg-black/50 p-4 sm:items-center" role="dialog" aria-modal="true" aria-labelledby="inapp-browser-tip-title">
-      <div class="w-full max-w-sm rounded-[24px] bg-[var(--section-white-bg)] p-6 text-left text-[var(--page-text)]">
-        <p class="text-xs font-medium text-[var(--color-blue)]">打开方式提示</p>
-        <h2 id="inapp-browser-tip-title" class="mt-1.5 text-lg font-semibold tracking-tight">在默认浏览器中打开更顺畅</h2>
-        <p class="mt-2.5 text-sm leading-6 text-[var(--page-muted)]">微信或 QQ 内置浏览器可能会拦截商店跳转或安装包下载。请点击右上角「···」，选择「在 Safari / 默认浏览器中打开」。</p>
-        <div class="mt-5 flex flex-col gap-2.5">
-          <a id="inapp-browser-continue" href="#" target="_blank" rel="noopener noreferrer" class="apple-button apple-button--primary w-full text-sm">继续尝试跳转</a>
-          <button type="button" id="inapp-browser-close" class="w-full rounded-full py-2.5 text-sm font-medium text-[var(--page-muted)] hover:text-[var(--page-text)]">我知道了</button>
-        </div>
-      </div>
     </div>
 
     <script is:inline>
@@ -254,44 +200,7 @@ const isMatomoEnabled = Boolean(matomoHost && matomoSiteId);
           }
         };
 
-        if (typeof mediaQuery.addEventListener === "function") {
-          mediaQuery.addEventListener("change", handleSystemChange);
-        } else {
-          mediaQuery.addListener(handleSystemChange);
-        }
-
-        const isInAppBrowser = /micromessenger|qq\//i.test(navigator.userAgent);
-        const tipModal = document.getElementById("inapp-browser-tip");
-        const tipContinue = document.getElementById("inapp-browser-continue");
-        const tipClose = document.getElementById("inapp-browser-close");
-
-        if (isInAppBrowser && tipModal instanceof HTMLElement && tipContinue instanceof HTMLAnchorElement) {
-          const closeModal = () => {
-            tipModal.hidden = true;
-          };
-
-          document.addEventListener("click", (event) => {
-            const target = event.target instanceof Element ? event.target.closest("a[data-external-download]") : null;
-            if (!(target instanceof HTMLAnchorElement)) {
-              return;
-            }
-            const href = target.getAttribute("href");
-            if (!href || href === "#") {
-              return;
-            }
-            event.preventDefault();
-            tipContinue.href = href;
-            tipModal.hidden = false;
-          });
-
-          tipClose?.addEventListener("click", closeModal);
-          tipContinue.addEventListener("click", closeModal);
-          tipModal.addEventListener("click", (event) => {
-            if (event.target === tipModal) {
-              closeModal();
-            }
-          });
-        }
+        mediaQuery.addEventListener("change", handleSystemChange);
       })();
     </script>
   </body>

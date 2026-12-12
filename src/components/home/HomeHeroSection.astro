@@ -1,0 +1,101 @@
+---
+import { androidPhoneHeroImage, androidTabletHeroImage, appIconImage, familyImage, iphoneHeroImage } from "../../data/assets";
+import { heroSectionId, installOptionsSectionId } from "../../data/home";
+import SmartImage from "../shared/SmartImage.astro";
+---
+
+<section id={heroSectionId} class="apple-section apple-section--white scroll-mt-14">
+  <div class="apple-section__inner flex flex-col items-center pb-14 pt-12 text-center sm:pb-20 sm:pt-20">
+    <SmartImage
+      src={appIconImage}
+      alt="云岭星球 App 图标"
+      width={64}
+      height={64}
+      densities={[2, 3]}
+      priority
+      wrapperClass="h-14 w-14 sm:h-16 sm:w-16"
+      imageClass="h-full w-full object-contain"
+      radiusClass="rounded-[14px] sm:rounded-[16px]"
+    />
+
+    <h1 class="apple-display mt-5 max-w-3xl">云岭星球</h1>
+
+    <p class="apple-body apple-body--muted mt-3 max-w-xl text-base sm:mt-4 sm:text-xl">课表、成绩、电量与校园日常</p>
+
+    <div class="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+      <a href={`#${installOptionsSectionId}`} class="apple-button apple-button--primary px-6 text-[15px] sm:text-base">
+        立即下载
+      </a>
+      <a href="/features" class="apple-link inline-flex items-center gap-0.5 text-[15px] sm:text-base">
+        查看功能一览 <span aria-hidden="true">›</span>
+      </a>
+    </div>
+
+    <!-- Apple Hero Showcase -->
+    <div data-only-ecosystem="apple" class="mt-10 flex w-full justify-center md:mt-14">
+      <div class="w-[min(76vw,300px)] md:hidden">
+        <SmartImage
+          src={iphoneHeroImage}
+          alt="云岭星球 iPhone 概览界面"
+          widths={[360, 540, 720]}
+          sizes="76vw"
+          wrapperClass="w-full"
+          imageClass="w-full object-contain"
+          radiusClass="rounded-[2.25rem]"
+        />
+      </div>
+
+      <div class="hidden w-full max-w-[980px] md:block">
+        <SmartImage
+          src={familyImage}
+          alt="云岭星球 Mac、iPad、iPhone Duo 与 iPhone 四端展示"
+          widths={[768, 1024, 1536, 2048]}
+          sizes="(min-width: 1080px) 980px, calc(100vw - 3rem)"
+          wrapperClass="w-full"
+          imageClass="w-full object-contain"
+          radiusClass="rounded-2xl"
+        />
+      </div>
+    </div>
+
+    <!-- Android Hero Showcase -->
+    <div data-only-ecosystem="android" class="mt-10 flex w-full justify-center md:mt-14">
+      <div class="w-[min(76vw,300px)] md:hidden">
+        <SmartImage
+          src={androidPhoneHeroImage}
+          alt="云岭星球 Android 手机概览界面"
+          widths={[360, 540, 720]}
+          sizes="76vw"
+          wrapperClass="w-full"
+          imageClass="w-full object-contain"
+          radiusClass="rounded-[2.25rem]"
+        />
+      </div>
+
+      <div class="hidden w-full max-w-[820px] items-end justify-center md:flex">
+        <div class="w-[74%] drop-shadow-[0_18px_36px_rgba(0,0,0,0.12)]">
+          <SmartImage
+            src={androidTabletHeroImage}
+            alt="云岭星球 Android 平板概览界面"
+            widths={[640, 960, 1280, 1600]}
+            sizes="(min-width: 1080px) 608px, 70vw"
+            wrapperClass="w-full"
+            imageClass="w-full object-contain"
+            radiusClass="rounded-2xl"
+          />
+        </div>
+        <div class="-ml-[9%] w-[20%] drop-shadow-[0_22px_42px_rgba(0,0,0,0.2)]">
+          <SmartImage
+            src={androidPhoneHeroImage}
+            alt="云岭星球 Android 手机概览界面"
+            widths={[240, 360, 540]}
+            sizes="(min-width: 1080px) 164px, 20vw"
+            wrapperClass="w-full"
+            imageClass="w-full object-contain"
+            radiusClass="rounded-[1.5rem]"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

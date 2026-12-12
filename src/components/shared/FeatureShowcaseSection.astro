@@ -9,58 +9,51 @@ interface Props {
   description?: string;
   platforms: readonly FeaturePlatformOption[];
   slides: readonly FeatureSlideItem[];
-  defaultPlatformId?: string;
+  headingTag?: "h1" | "h2";
 }
 
-const {
-  sectionId,
-  title = "功能一览",
-  description,
-  platforms,
-  slides,
-  defaultPlatformId = platforms[0]?.id ?? "",
-} = Astro.props as Props;
-
-const showPlatformSwitcher = platforms.length > 1;
+const { sectionId, title = "功能一览", description, platforms, slides, headingTag = "h1" } = Astro.props as Props;
+const HeadingTag = headingTag;
 const totalSlides = slides.length;
 ---
 
 {
   totalSlides > 0 && platforms.length > 0 && (
-    <section id={sectionId} data-feature-gallery class="apple-section apple-section--light scroll-mt-14 py-20 sm:py-28">
+    <section id={sectionId} data-feature-gallery class="apple-section apple-section--white scroll-mt-14 pt-12 sm:pt-16">
       <div class="apple-section__inner">
-        <div class="flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
-          <div class="max-w-xl">
-            <h2 class="apple-section-title">{title}</h2>
-            {description && <p class="apple-body apple-body--muted mt-3 text-base sm:text-lg">{description}</p>}
-          </div>
+        <div class="max-w-2xl">
+          <HeadingTag class="apple-section-title">{title}</HeadingTag>
+          {description && <p class="apple-body apple-body--muted mt-3 text-base sm:text-lg">{description}</p>}
+        </div>
 
-          {showPlatformSwitcher && (
-            <div class="apple-pill-switcher max-w-full shrink-0" role="group" aria-label="选择设备平台">
-              {platforms.map((platform) => {
-                const isDefault = platform.id === defaultPlatformId;
-                return (
+        <div class="mt-8 border-b border-[var(--border-light)] sm:mt-10">
+          <div class="feature-carousel flex items-center gap-6 overflow-x-auto sm:gap-8" role="tablist" aria-label="选择设备平台">
+            {platforms.map((platform, index) => {
+              const prevPlatform = platforms[index - 1];
+              const showGroupDivider = Boolean(prevPlatform && prevPlatform.ecosystem !== platform.ecosystem);
+              return (
+                <>
+                  {showGroupDivider && <span aria-hidden="true" class="h-3.5 w-px shrink-0 bg-[var(--border-light)]" />}
                   <button
                     type="button"
+                    role="tab"
                     data-gallery-platform-btn
                     data-platform={platform.id}
-                    aria-pressed={String(isDefault)}
-                    class="apple-pill-switcher__button !min-w-0 !px-3.5 !py-2 !text-xs sm:!px-4 sm:!text-sm"
+                    data-ecosystem={platform.ecosystem}
+                    aria-selected={String(index === 0)}
+                    class="apple-tab-button"
                   >
-                    <span class="sm:hidden">{platform.mobileLabel ?? platform.label}</span>
-                    <span class="hidden sm:inline">{platform.label}</span>
+                    {platform.label}
                   </button>
-                );
-              })}
-            </div>
-          )}
+                </>
+              );
+            })}
+          </div>
         </div>
       </div>
 
-      <div class="mt-10 sm:mt-14">
-        {platforms.map((platform) => {
-          const isDefault = platform.id === defaultPlatformId;
-          const layoutMode = platform.id === "iphone" || platforms.length === 1 ? "compact" : "wide";
+      <div class="apple-section--light mt-0 py-12 sm:py-16">
+        {platforms.map((platform, index) => {
           const platformSlides = slides.flatMap((slide) => {
             const image = slide.images[platform.id];
             return image ? [{ title: slide.title, description: slide.description, image }] : [];
@@ -70,10 +63,11 @@ const totalSlides = slides.length;
             <div
               data-gallery-track
               data-platform={platform.id}
-              data-layout-mode={layoutMode}
-              hidden={!isDefault}
+              data-ecosystem={platform.ecosystem}
+              data-layout-mode={platform.layoutMode}
+              hidden={index !== 0}
               class="feature-carousel gallery-track flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 sm:gap-10"
-              role="region"
+              role="tabpanel"
               aria-label={`${platform.label} 功能截图画廊`}
             >
               {platformSlides.map((slide) => (
@@ -100,15 +94,15 @@ const totalSlides = slides.length;
             </div>
           );
         })}
-      </div>
 
-      <div class="apple-section__inner mt-6 flex items-center justify-end gap-2.5 sm:mt-8">
-        <button type="button" data-gallery-prev aria-label="上一组功能" class="apple-gallery-arrow">
-          <ChevronLeft class="h-4 w-4" stroke-width={2.2} aria-hidden="true" />
-        </button>
-        <button type="button" data-gallery-next aria-label="下一组功能" class="apple-gallery-arrow">
-          <ChevronRight class="h-4 w-4" stroke-width={2.2} aria-hidden="true" />
-        </button>
+        <div class="apple-section__inner mt-6 flex items-center justify-end gap-2.5 sm:mt-8">
+          <button type="button" data-gallery-prev aria-label="上一组功能" class="apple-gallery-arrow">
+            <ChevronLeft class="h-4 w-4" stroke-width={2.2} aria-hidden="true" />
+          </button>
+          <button type="button" data-gallery-next aria-label="下一组功能" class="apple-gallery-arrow">
+            <ChevronRight class="h-4 w-4" stroke-width={2.2} aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </section>
   )

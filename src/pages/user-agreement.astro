@@ -1,0 +1,13 @@
+---
+import InfoPageLayout from "../components/shared/InfoPageLayout.astro";
+import UserAgreementDocument from "../content/documents/UserAgreement.md";
+
+const title = "云岭星球 | 用户协议";
+const description = "云岭星球用户协议。";
+---
+
+<InfoPageLayout title={title} description={description} heading="“云岭星球”用户协议">
+  <article class="apple-doc">
+    <UserAgreementDocument />
+  </article>
+</InfoPageLayout>

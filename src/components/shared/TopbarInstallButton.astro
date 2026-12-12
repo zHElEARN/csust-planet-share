@@ -4,22 +4,14 @@ import { Menu, X } from "@lucide/astro";
 interface Props {
   installSectionId: string;
   ctaHref?: string;
-  ctaExternal?: boolean;
   label?: string;
 }
 
-const { installSectionId, ctaHref, ctaExternal = false, label = "获取" } = Astro.props as Props;
+const { installSectionId, ctaHref, label = "获取" } = Astro.props as Props;
 const resolvedHref = ctaHref ?? `#${installSectionId}`;
 ---
 
-<a
-  id="topbar-install-cta"
-  href={resolvedHref}
-  data-external-download={ctaExternal ? "true" : undefined}
-  target={ctaExternal ? "_blank" : undefined}
-  rel={ctaExternal ? "noopener noreferrer" : undefined}
-  class="apple-button apple-button--primary apple-button--sm"
->
+<a id="topbar-install-cta" href={resolvedHref} class="apple-button apple-button--primary apple-button--sm">
   {label}
 </a>
 <button

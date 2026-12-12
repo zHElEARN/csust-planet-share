@@ -1,18 +1,15 @@
 ---
-import type { PlatformKind, SourceOrganization, SourceProject } from "../../data/shared";
+import type { SourceProject } from "../../data/shared";
 
 interface Props {
-  platform?: PlatformKind;
   sectionId: string;
-  organization?: SourceOrganization;
   projects: readonly SourceProject[];
   description?: string;
-  descriptionSuffix?: string;
   title?: string;
   tone?: "white" | "light";
 }
 
-const { sectionId, organization, projects, description, descriptionSuffix, title = "开放源代码", tone = "light" } = Astro.props as Props;
+const { sectionId, projects, description, title = "开放源代码", tone = "light" } = Astro.props as Props;
 const sectionToneClass = tone === "white" ? "apple-section--white" : "apple-section--light";
 ---
 
@@ -21,19 +18,7 @@ const sectionToneClass = tone === "white" ? "apple-section--white" : "apple-sect
     <div class="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,260px)_minmax(0,1fr)] md:gap-14">
       <div>
         <h2 class="apple-section-title">{title}</h2>
-        {
-          description ? (
-            <p class="apple-body apple-body--muted mt-3 text-[15px] sm:text-base">{description}</p>
-          ) : organization && descriptionSuffix ? (
-            <p class="apple-body apple-body--muted mt-3 text-[15px] sm:text-base">
-              来自
-              <a href={organization.href} target="_blank" rel="noopener noreferrer" class="apple-link mx-1 font-medium">
-                {organization.name}
-              </a>
-              {descriptionSuffix}
-            </p>
-          ) : null
-        }
+        {description && <p class="apple-body apple-body--muted mt-3 text-[15px] sm:text-base">{description}</p>}
       </div>
 
       <div class="divide-y divide-[var(--border-light)] border-y border-[var(--border-light)]">

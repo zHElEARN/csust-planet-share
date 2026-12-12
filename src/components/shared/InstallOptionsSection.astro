@@ -1,31 +1,15 @@
 ---
 import type { InstallOption } from "../../data/shared";
 
-interface SecondaryPlatformLink {
-  title: string;
-  description: string;
-  href: string;
-  ctaLabel: string;
-}
-
 interface Props {
   sectionId: string;
   options: readonly InstallOption[];
   title?: string;
   description?: string;
-  secondaryLink?: SecondaryPlatformLink;
   tone?: "white" | "light";
 }
 
-const {
-  sectionId,
-  options,
-  title = "下载方式",
-  description,
-  secondaryLink,
-  tone = "white",
-} = Astro.props as Props;
-
+const { sectionId, options, title = "下载方式", description, tone = "white" } = Astro.props as Props;
 const sectionToneClass = tone === "white" ? "apple-section--white" : "apple-section--light";
 ---
 
@@ -37,40 +21,28 @@ const sectionToneClass = tone === "white" ? "apple-section--white" : "apple-sect
         {description && <p class="apple-body apple-body--muted mt-3 text-[15px] sm:text-base">{description}</p>}
       </div>
 
-      <div class="divide-y divide-[var(--border-light)] border-y border-[var(--border-light)]">
+      <div class="flex flex-col border-b border-[var(--border-light)]">
         {
-          options.map((option) => (
-            <a
-              href={option.href}
-              data-android-download-link={option.icon === "android" ? "true" : undefined}
-              data-external-download={option.external || option.icon === "android" ? "true" : undefined}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group flex flex-col gap-2 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:py-6"
-            >
-              <div class="min-w-0">
-                <h3 class="text-lg font-semibold tracking-tight text-[var(--page-text)]">{option.title}</h3>
-                <p class="mt-1 text-[15px] leading-relaxed text-[var(--page-muted)]">{option.description}</p>
-              </div>
-              <span class="apple-link shrink-0 text-[15px] font-medium group-hover:underline">
-                {option.ctaLabel} <span aria-hidden="true">›</span>
-              </span>
-            </a>
-          ))
-        }
-
-        {
-          secondaryLink && (
-            <a href={secondaryLink.href} class="group flex flex-col gap-2 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:py-6">
-              <div class="min-w-0">
-                <h3 class="text-lg font-semibold tracking-tight text-[var(--page-text)]">{secondaryLink.title}</h3>
-                <p class="mt-1 text-[15px] leading-relaxed text-[var(--page-muted)]">{secondaryLink.description}</p>
-              </div>
-              <span class="apple-link shrink-0 text-[15px] font-medium group-hover:underline">
-                {secondaryLink.ctaLabel} <span aria-hidden="true">›</span>
-              </span>
-            </a>
-          )
+          options.map((option) => {
+            const isPlaceholder = option.href === "#";
+            return (
+              <a
+                href={option.href}
+                data-android-download-link={option.androidDownload ? "true" : undefined}
+                target={isPlaceholder ? undefined : "_blank"}
+                rel={isPlaceholder ? undefined : "noopener noreferrer"}
+                class="group flex flex-col gap-2 border-t border-[var(--border-light)] py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:py-6"
+              >
+                <div class="min-w-0">
+                  <h3 class="text-lg font-semibold tracking-tight text-[var(--page-text)]">{option.title}</h3>
+                  <p class="mt-1 text-[15px] leading-relaxed text-[var(--page-muted)]">{option.description}</p>
+                </div>
+                <span class="apple-link shrink-0 text-[15px] font-medium group-hover:underline">
+                  {option.ctaLabel} <span aria-hidden="true">›</span>
+                </span>
+              </a>
+            );
+          })
         }
       </div>
     </div>

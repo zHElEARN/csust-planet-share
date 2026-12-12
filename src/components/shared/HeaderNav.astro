@@ -13,7 +13,7 @@ const { sections, mode = "desktop" } = Astro.props as Props;
   mode === "desktop" ? (
     <nav aria-label="页面导航" class="flex items-center gap-5">
       {sections.map((section) => (
-        <a href={`#${section.id}`} class="apple-nav-link text-[13px] font-normal">
+        <a href={section.href} class="apple-nav-link text-[13px] font-normal">
           {section.label}
         </a>
       ))}
@@ -21,7 +21,7 @@ const { sections, mode = "desktop" } = Astro.props as Props;
   ) : (
     <nav aria-label="移动端页面导航" class="flex flex-col gap-0.5">
       {sections.map((section) => (
-        <a href={`#${section.id}`} data-topbar-menu-link class="apple-nav-link rounded-xl px-3 py-2.5 text-sm font-normal hover:bg-[var(--control-bg)]">
+        <a href={section.href} data-topbar-menu-link class="apple-nav-link rounded-xl px-3 py-2.5 text-sm font-normal hover:bg-[var(--control-bg)]">
           {section.label}
         </a>
       ))}
