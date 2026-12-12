@@ -6,10 +6,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "images:apple:optimize": "node scripts/optimize-apple-images.mjs --clean",
-    "images:apple:optimize:incremental": "node scripts/optimize-apple-images.mjs",
-    "images:android:optimize": "node scripts/optimize-android-images.mjs --clean",
-    "images:android:optimize:incremental": "node scripts/optimize-android-images.mjs",
+    "images:apple:optimize": "node scripts/optimize-images.mjs apple --clean",
+    "images:apple:optimize:incremental": "node scripts/optimize-images.mjs apple",
+    "images:android:optimize": "node scripts/optimize-images.mjs android --clean",
+    "images:android:optimize:incremental": "node scripts/optimize-images.mjs android",
     "astro": "astro"
   },
   "dependencies": {
@@ -18,7 +18,6 @@
     "@tailwindcss/vite": "^4.1.18",
     "astro": "^7.2.6",
     "sharp": "^0.34.5",
-    "simple-icons": "^16.9.0",
     "tailwindcss": "^4.1.18"
   },
   "devDependencies": {

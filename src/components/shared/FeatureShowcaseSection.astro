@@ -1,109 +1,100 @@
 ---
 import { Image } from "astro:assets";
 import { ChevronLeft, ChevronRight } from "@lucide/astro";
-import type { FeaturePlatformOption, FeatureSlideItem } from "../../data/shared";
-
-interface Props {
-  sectionId: string;
-  title?: string;
-  description?: string;
-  platforms: readonly FeaturePlatformOption[];
-  slides: readonly FeatureSlideItem[];
-  headingTag?: "h1" | "h2";
-}
-
-const { sectionId, title = "功能一览", description, platforms, slides, headingTag = "h1" } = Astro.props as Props;
-const HeadingTag = headingTag;
-const totalSlides = slides.length;
+import { featurePlatforms, featureSlides } from "../../data/home";
 ---
 
-{
-  totalSlides > 0 && platforms.length > 0 && (
-    <section id={sectionId} data-feature-gallery class="apple-section apple-section--white scroll-mt-14 pt-12 sm:pt-16">
-      <div class="apple-section__inner">
-        <div class="max-w-2xl">
-          <HeadingTag class="apple-section-title">{title}</HeadingTag>
-          {description && <p class="apple-body apple-body--muted mt-3 text-base sm:text-lg">{description}</p>}
-        </div>
+<section data-feature-gallery class="apple-section apple-section--white scroll-mt-14 pt-12 sm:pt-16">
+  <div class="apple-section__inner">
+    <div class="max-w-2xl">
+      <h1 class="apple-section-title">功能一览</h1>
+      <p class="apple-body apple-body--muted mt-3 text-base sm:text-lg">原生适配 Apple 与 Android 各端设备。</p>
+    </div>
 
-        <div class="mt-8 border-b border-[var(--border-light)] sm:mt-10">
-          <div class="feature-carousel flex items-center gap-6 overflow-x-auto sm:gap-8" role="tablist" aria-label="选择设备平台">
-            {platforms.map((platform, index) => {
-              const prevPlatform = platforms[index - 1];
-              const showGroupDivider = Boolean(prevPlatform && prevPlatform.ecosystem !== platform.ecosystem);
-              return (
-                <>
-                  {showGroupDivider && <span aria-hidden="true" class="h-3.5 w-px shrink-0 bg-[var(--border-light)]" />}
-                  <button
-                    type="button"
-                    role="tab"
-                    data-gallery-platform-btn
-                    data-platform={platform.id}
-                    data-ecosystem={platform.ecosystem}
-                    aria-selected={String(index === 0)}
-                    class="apple-tab-button"
-                  >
-                    {platform.label}
-                  </button>
-                </>
-              );
-            })}
+    <div class="mt-8 border-b border-[var(--border-light)] sm:mt-10">
+      <div class="feature-carousel flex items-center gap-6 overflow-x-auto sm:gap-8" role="tablist" aria-label="选择设备平台">
+        {
+          featurePlatforms.map((platform, index) => (
+            <>
+              {index > 0 && featurePlatforms[index - 1].ecosystem !== platform.ecosystem && (
+                <span aria-hidden="true" class="h-3.5 w-px shrink-0 bg-[var(--border-light)]" />
+              )}
+              <button
+                type="button"
+                role="tab"
+                data-gallery-platform-btn
+                data-platform={platform.id}
+                data-ecosystem={platform.ecosystem}
+                aria-selected={String(index === 0)}
+                class="apple-tab-button"
+              >
+                {platform.label}
+              </button>
+            </>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="apple-section--light mt-0 py-12 sm:py-16">
+    {
+      featurePlatforms.map((platform, index) => {
+        const platformSlides = featureSlides.flatMap((slide) => {
+          const image = slide.images[platform.id];
+          return image ? [{ title: slide.title, description: slide.description, image }] : [];
+        });
+
+        return (
+          <div
+            data-gallery-track
+            data-platform={platform.id}
+            data-ecosystem={platform.ecosystem}
+            data-layout-mode={platform.layoutMode}
+            hidden={index !== 0}
+            class="feature-carousel gallery-track flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 sm:gap-10"
+            role="tabpanel"
+            aria-label={`${platform.label} 功能截图画廊`}
+          >
+            {platformSlides.map((slide) => (
+              <figure class="gallery-item flex shrink-0 snap-start flex-col">
+                <div class="gallery-stage flex w-full items-center justify-center">
+                  <Image
+                    src={slide.image}
+                    widths={platform.widths}
+                    sizes={platform.sizes}
+                    format="webp"
+                    alt={`${slide.title} - ${platform.label}`}
+                    loading="lazy"
+                    decoding="async"
+                    class="gallery-image max-h-full max-w-full object-contain"
+                  />
+                </div>
+
+                <figcaption class="mt-5 text-left sm:mt-6">
+                  <p class="text-[16px] font-semibold tracking-tight text-[var(--page-text)] sm:text-[17px]">{slide.title}</p>
+                  <p class="mt-1 text-[14px] leading-relaxed text-[var(--page-muted)] sm:text-[15px]">{slide.description}</p>
+                </figcaption>
+              </figure>
+            ))}
           </div>
-        </div>
-      </div>
+        );
+      })
+    }
 
-      <div class="apple-section--light mt-0 py-12 sm:py-16">
-        {platforms.map((platform, index) => {
-          const platformSlides = slides.flatMap((slide) => {
-            const image = slide.images[platform.id];
-            return image ? [{ title: slide.title, description: slide.description, image }] : [];
-          });
+    <div class="apple-section__inner mt-6 flex items-center justify-end gap-2.5 sm:mt-8">
+      <button type="button" data-gallery-prev aria-label="上一组功能" class="apple-gallery-arrow">
+        <ChevronLeft class="h-4 w-4" stroke-width={2.2} aria-hidden="true" />
+      </button>
+      <button type="button" data-gallery-next aria-label="下一组功能" class="apple-gallery-arrow">
+        <ChevronRight class="h-4 w-4" stroke-width={2.2} aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+</section>
 
-          return (
-            <div
-              data-gallery-track
-              data-platform={platform.id}
-              data-ecosystem={platform.ecosystem}
-              data-layout-mode={platform.layoutMode}
-              hidden={index !== 0}
-              class="feature-carousel gallery-track flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 sm:gap-10"
-              role="tabpanel"
-              aria-label={`${platform.label} 功能截图画廊`}
-            >
-              {platformSlides.map((slide) => (
-                <figure class="gallery-item flex shrink-0 snap-start flex-col">
-                  <div class="gallery-stage flex w-full items-center justify-center">
-                    <Image
-                      src={slide.image}
-                      widths={platform.widths}
-                      sizes={platform.sizes}
-                      format="webp"
-                      alt={`${slide.title} - ${platform.label}`}
-                      loading="lazy"
-                      decoding="async"
-                      class="gallery-image max-h-full max-w-full object-contain"
-                    />
-                  </div>
+<script>
+  import { initFeatureShowcase } from "../../scripts/shared/feature-showcase";
 
-                  <figcaption class="mt-5 text-left sm:mt-6">
-                    <p class="text-[16px] font-semibold tracking-tight text-[var(--page-text)] sm:text-[17px]">{slide.title}</p>
-                    <p class="mt-1 text-[14px] leading-relaxed text-[var(--page-muted)] sm:text-[15px]">{slide.description}</p>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          );
-        })}
-
-        <div class="apple-section__inner mt-6 flex items-center justify-end gap-2.5 sm:mt-8">
-          <button type="button" data-gallery-prev aria-label="上一组功能" class="apple-gallery-arrow">
-            <ChevronLeft class="h-4 w-4" stroke-width={2.2} aria-hidden="true" />
-          </button>
-          <button type="button" data-gallery-next aria-label="下一组功能" class="apple-gallery-arrow">
-            <ChevronRight class="h-4 w-4" stroke-width={2.2} aria-hidden="true" />
-          </button>
-        </div>
-      </div>
-    </section>
-  )
-}
+  initFeatureShowcase();
+</script>

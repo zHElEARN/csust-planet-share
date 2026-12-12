@@ -1,63 +1,25 @@
 ---
-interface Props {
-  enabled?: boolean;
-  host: string;
-  siteId: string | number;
-  trackerUrl?: string;
-  scriptUrl?: string;
-  disableCookies?: boolean;
-  enableLinkTracking?: boolean;
-}
-
-const {
-  enabled = true,
-  host,
-  siteId,
-  trackerUrl = "matomo.php",
-  scriptUrl = "matomo.js",
-  disableCookies = false,
-  enableLinkTracking = true,
-} = Astro.props;
-
-const matomoConfig = {
-  host: host.endsWith("/") ? host : `${host}/`,
-  siteId: String(siteId),
-  trackerUrl,
-  scriptUrl,
-  disableCookies,
-  enableLinkTracking,
-};
+const host = import.meta.env.PUBLIC_MATOMO_HOST;
+const siteId = import.meta.env.PUBLIC_MATOMO_SITE_ID;
+const trackerUrl = import.meta.env.PUBLIC_MATOMO_TRACKER_URL || "matomo.php";
+const scriptUrl = import.meta.env.PUBLIC_MATOMO_SCRIPT_URL || "matomo.js";
+const baseHost = host ? (host.endsWith("/") ? host : `${host}/`) : "";
 ---
 
 {
-  enabled && (
-    <script is:inline define:vars={{ matomoConfig }}>
+  baseHost && siteId && (
+    <script is:inline define:vars={{ baseHost, siteId: String(siteId), trackerUrl, scriptUrl }}>
       (() => {
-        const config = matomoConfig;
         const _paq = (window._paq = window._paq || []);
-
-        if (config.disableCookies) {
-          _paq.push(["disableCookies"]);
-        }
-
         _paq.push(["trackPageView"]);
-
-        if (config.enableLinkTracking) {
-          _paq.push(["enableLinkTracking"]);
-        }
-
-        _paq.push(["setTrackerUrl", config.host + config.trackerUrl]);
-        _paq.push(["setSiteId", config.siteId]);
-
-        if (document.getElementById("matomo-tracker-script")) {
-          return;
-        }
+        _paq.push(["enableLinkTracking"]);
+        _paq.push(["setTrackerUrl", baseHost + trackerUrl]);
+        _paq.push(["setSiteId", siteId]);
 
         const script = document.createElement("script");
         const firstScript = document.getElementsByTagName("script")[0];
-        script.id = "matomo-tracker-script";
         script.async = true;
-        script.src = config.host + config.scriptUrl;
+        script.src = baseHost + scriptUrl;
         firstScript.parentNode.insertBefore(script, firstScript);
       })();
     </script>

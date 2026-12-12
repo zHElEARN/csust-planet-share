@@ -1,6 +1,5 @@
 ---
-import { installOptionsSectionId, subpageNavSections } from "../../data/home";
-import HomePageScripts from "../home/HomePageScripts.astro";
+import { subpageNavSections } from "../../data/site";
 import PlatformPageLayout from "./PlatformPageLayout.astro";
 
 interface Props {
@@ -10,17 +9,10 @@ interface Props {
   lead?: string;
 }
 
-const { title, description, heading, lead } = Astro.props as Props;
+const { title, description, heading, lead } = Astro.props;
 ---
 
-<PlatformPageLayout
-  title={title}
-  description={description}
-  sections={subpageNavSections}
-  installSectionId={installOptionsSectionId}
-  topbarCtaHref={`/#${installOptionsSectionId}`}
-  topbarCtaLabel="下载"
->
+<PlatformPageLayout title={title} description={description} sections={subpageNavSections}>
   <section class="apple-section apple-section--white flex-1 py-12 pb-20 sm:py-16 sm:pb-24">
     <div class="apple-section__inner">
       <div class="mx-auto max-w-3xl">
@@ -33,6 +25,4 @@ const { title, description, heading, lead } = Astro.props as Props;
       </div>
     </div>
   </section>
-
-  <HomePageScripts />
 </PlatformPageLayout>

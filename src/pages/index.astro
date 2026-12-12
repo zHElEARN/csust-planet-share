@@ -1,17 +1,15 @@
 ---
 import HomeHeroSection from "../components/home/HomeHeroSection.astro";
 import HomeHighlightsSection from "../components/home/HomeHighlightsSection.astro";
-import HomePageScripts from "../components/home/HomePageScripts.astro";
-import InstallOptionsSection from "../components/shared/InstallOptionsSection.astro";
+import LinkListSection from "../components/shared/LinkListSection.astro";
 import PlatformPageLayout from "../components/shared/PlatformPageLayout.astro";
-import SourceCodeSection from "../components/shared/SourceCodeSection.astro";
-import { featureHighlights, highlightsSectionId, homeNavSections, installOptions, installOptionsSectionId, pageDescription, pageTitle, sourceCodeSectionId, sourceProjects } from "../data/home";
+import { installOptions, pageDescription, pageTitle, sourceProjects } from "../data/home";
+import { homeNavSections, installOptionsSectionId, sourceCodeSectionId } from "../data/site";
 ---
 
-<PlatformPageLayout title={pageTitle} description={pageDescription} sections={homeNavSections} installSectionId={installOptionsSectionId} topbarCtaLabel="下载">
+<PlatformPageLayout title={pageTitle} description={pageDescription} sections={homeNavSections} topbarCtaHref={`#${installOptionsSectionId}`}>
   <HomeHeroSection />
-  <HomeHighlightsSection sectionId={highlightsSectionId} highlights={featureHighlights} />
-  <InstallOptionsSection sectionId={installOptionsSectionId} options={installOptions} tone="white" />
-  <SourceCodeSection sectionId={sourceCodeSectionId} projects={sourceProjects} description="基于 MIT 协议开源。" tone="light" />
-  <HomePageScripts />
+  <HomeHighlightsSection />
+  <LinkListSection sectionId={installOptionsSectionId} title="下载方式" items={installOptions} tone="white" />
+  <LinkListSection sectionId={sourceCodeSectionId} title="开放源代码" description="基于 MIT 协议开源。" items={sourceProjects} defaultCtaLabel="GitHub" tone="light" />
 </PlatformPageLayout>

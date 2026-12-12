@@ -1,0 +1,50 @@
+---
+import type { LinkListItem } from "../../data/site";
+
+interface Props {
+  sectionId: string;
+  title: string;
+  description?: string;
+  items: readonly LinkListItem[];
+  defaultCtaLabel?: string;
+  tone: "white" | "light";
+}
+
+const { sectionId, title, description, items, defaultCtaLabel, tone } = Astro.props;
+---
+
+<section id={sectionId} class:list={["apple-section w-full scroll-mt-14 py-20 sm:py-24", tone === "white" ? "apple-section--white" : "apple-section--light"]}>
+  <div class="apple-section__inner">
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,260px)_minmax(0,1fr)] md:gap-14">
+      <div>
+        <h2 class="apple-section-title">{title}</h2>
+        {description && <p class="apple-body apple-body--muted mt-3 text-[15px] sm:text-base">{description}</p>}
+      </div>
+
+      <div class="divide-y divide-[var(--border-light)] border-y border-[var(--border-light)]">
+        {
+          items.map((item) => {
+            const isPlaceholder = item.href === "#";
+            return (
+              <a
+                href={item.href}
+                data-android-download-link={item.androidDownload ? "true" : undefined}
+                target={isPlaceholder ? undefined : "_blank"}
+                rel={isPlaceholder ? undefined : "noopener noreferrer"}
+                class="group flex flex-col gap-2 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:py-6"
+              >
+                <div class="min-w-0">
+                  <h3 class="text-base font-semibold tracking-tight text-[var(--page-text)] sm:text-lg">{item.title}</h3>
+                  <p class="mt-1 text-[15px] leading-relaxed text-[var(--page-muted)]">{item.description}</p>
+                </div>
+                <span class="apple-link shrink-0 text-[15px] font-medium group-hover:underline">
+                  {item.ctaLabel ?? defaultCtaLabel} <span aria-hidden="true">›</span>
+                </span>
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+</section>

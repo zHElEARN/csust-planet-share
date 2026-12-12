@@ -1,19 +1,12 @@
 ---
-import FeaturesPageScripts from "../components/home/FeaturesPageScripts.astro";
 import FeatureShowcaseSection from "../components/shared/FeatureShowcaseSection.astro";
 import PlatformPageLayout from "../components/shared/PlatformPageLayout.astro";
-import { featurePlatforms, featureShowcaseSectionId, featureSlides, featuresPageDescription, featuresPageTitle, installOptionsSectionId, subpageNavSections } from "../data/home";
+import { featuresPageDescription, featuresPageTitle } from "../data/home";
+import { installOptionsSectionId, subpageNavSections } from "../data/site";
 ---
 
-<PlatformPageLayout title={featuresPageTitle} description={featuresPageDescription} sections={subpageNavSections} installSectionId={installOptionsSectionId} topbarCtaHref={`/#${installOptionsSectionId}`} topbarCtaLabel="下载">
-  <FeatureShowcaseSection
-    sectionId={featureShowcaseSectionId}
-    title="功能一览"
-    description="原生适配 Apple 与 Android 各端设备。"
-    platforms={featurePlatforms}
-    slides={featureSlides}
-    headingTag="h1"
-  />
+<PlatformPageLayout title={featuresPageTitle} description={featuresPageDescription} sections={subpageNavSections}>
+  <FeatureShowcaseSection />
 
   <section class="apple-section apple-section--white py-16 text-center sm:py-20">
     <div class="apple-section__inner flex flex-col items-center">
@@ -27,6 +20,4 @@ import { featurePlatforms, featureShowcaseSectionId, featureSlides, featuresPage
       </div>
     </div>
   </section>
-
-  <FeaturesPageScripts />
 </PlatformPageLayout>

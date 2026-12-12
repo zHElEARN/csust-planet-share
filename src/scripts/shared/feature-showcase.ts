@@ -1,31 +1,22 @@
-const initSingleGallery = (section: HTMLElement) => {
-  const tracks = Array.from(section.querySelectorAll<HTMLElement>("[data-gallery-track]"));
-  const tabButtons = Array.from(section.querySelectorAll<HTMLButtonElement>("[data-gallery-platform-btn]"));
-  const prevButton = section.querySelector<HTMLButtonElement>("[data-gallery-prev]");
-  const nextButton = section.querySelector<HTMLButtonElement>("[data-gallery-next]");
+export const initFeatureShowcase = () => {
+  const section = document.querySelector<HTMLElement>("[data-feature-gallery]");
+  if (!section) return;
 
-  if (tracks.length === 0) {
-    return;
-  }
+  const tracks = Array.from(section.querySelectorAll<HTMLElement>("[data-gallery-track]"));
+  const tabButtons = section.querySelectorAll<HTMLButtonElement>("[data-gallery-platform-btn]");
+  const prevButton = section.querySelector<HTMLButtonElement>("[data-gallery-prev]")!;
+  const nextButton = section.querySelector<HTMLButtonElement>("[data-gallery-next]")!;
 
   let activeTrack = tracks[0];
 
   const syncButtons = () => {
     const maxScrollLeft = Math.max(0, activeTrack.scrollWidth - activeTrack.clientWidth);
-    if (prevButton) {
-      prevButton.disabled = activeTrack.scrollLeft <= 2;
-    }
-    if (nextButton) {
-      nextButton.disabled = maxScrollLeft <= 2 || activeTrack.scrollLeft >= maxScrollLeft - 2;
-    }
+    prevButton.disabled = activeTrack.scrollLeft <= 2;
+    nextButton.disabled = maxScrollLeft <= 2 || activeTrack.scrollLeft >= maxScrollLeft - 2;
   };
 
   const selectPlatform = (platformId: string, scrollTabIntoView = false) => {
-    const nextTrack = tracks.find((track) => track.dataset.platform === platformId);
-    if (!nextTrack) {
-      return;
-    }
-
+    const nextTrack = tracks.find((track) => track.dataset.platform === platformId)!;
     tracks.forEach((track) => {
       track.hidden = track !== nextTrack;
     });
@@ -48,41 +39,23 @@ const initSingleGallery = (section: HTMLElement) => {
     activeTrack.scrollBy({ left: direction * step, behavior });
   };
 
-  prevButton?.addEventListener("click", () => scrollByPage(-1));
-  nextButton?.addEventListener("click", () => scrollByPage(1));
-
-  tracks.forEach((track) => {
-    track.addEventListener(
-      "scroll",
-      () => {
-        if (track === activeTrack) {
-          syncButtons();
-        }
-      },
-      { passive: true },
-    );
-  });
+  prevButton.addEventListener("click", () => scrollByPage(-1));
+  nextButton.addEventListener("click", () => scrollByPage(1));
+  tracks.forEach((track) => track.addEventListener("scroll", syncButtons, { passive: true }));
 
   tabButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      const platformId = button.dataset.platform;
-      if (platformId && platformId !== activeTrack.dataset.platform) {
+      const platformId = button.dataset.platform!;
+      if (platformId !== activeTrack.dataset.platform) {
         selectPlatform(platformId);
       }
     });
   });
 
-  const ecosystem = document.documentElement.dataset.ecosystem || "apple";
-  const initialPlatform = tracks.find((track) => track.dataset.ecosystem === ecosystem)?.dataset.platform ?? tracks[0].dataset.platform;
-
-  if (initialPlatform) {
-    selectPlatform(initialPlatform, true);
-  }
+  const ecosystem = document.documentElement.dataset.ecosystem;
+  const initialTrack = tracks.find((track) => track.dataset.ecosystem === ecosystem) ?? tracks[0];
+  selectPlatform(initialTrack.dataset.platform!, true);
 
   section.dataset.galleryReady = "true";
   window.addEventListener("resize", syncButtons, { passive: true });
-};
-
-export const initFeatureShowcases = () => {
-  document.querySelectorAll<HTMLElement>("[data-feature-gallery]").forEach(initSingleGallery);
 };

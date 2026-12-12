@@ -1,26 +1,23 @@
 ---
+import { Image } from "astro:assets";
 import "../styles/global.css";
 import { appIconImage } from "../data/assets";
-import { defaultLayoutDescription, defaultLayoutTitle, footerBrand, footerLinkGroups } from "../data/app-layout";
+import { footerBrand, footerLinkGroups } from "../data/site";
 import MatomoAnalytics from "../components/MatomoAnalytics.astro";
-import SmartImage from "../components/shared/SmartImage.astro";
 
 interface Props {
-  title?: string;
-  description?: string;
+  title: string;
+  description: string;
 }
 
-const { title = defaultLayoutTitle, description = defaultLayoutDescription } = Astro.props;
+const { title, description } = Astro.props;
+const pageUrl = Astro.url.href;
+const previewImageUrl = new URL(appIconImage.src, Astro.url).href;
 const hasHeaderNav = Astro.slots.has("header-nav");
 const hasHeaderActions = Astro.slots.has("header-actions");
 const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 const msSiteVerification = import.meta.env.PUBLIC_MS_SITE_VERIFICATION;
 const baiduSiteVerification = import.meta.env.PUBLIC_BAIDU_SITE_VERIFICATION;
-const matomoHost = import.meta.env.PUBLIC_MATOMO_HOST;
-const matomoSiteId = import.meta.env.PUBLIC_MATOMO_SITE_ID;
-const matomoTrackerUrl = import.meta.env.PUBLIC_MATOMO_TRACKER_URL;
-const matomoScriptUrl = import.meta.env.PUBLIC_MATOMO_SCRIPT_URL;
-const isMatomoEnabled = Boolean(matomoHost && matomoSiteId);
 ---
 
 <html lang="zh-CN" data-ecosystem="apple" class="h-full">
@@ -33,40 +30,63 @@ const isMatomoEnabled = Boolean(matomoHost && matomoSiteId);
     {googleSiteVerification && <meta name="google-site-verification" content={googleSiteVerification} />}
     {msSiteVerification && <meta name="msvalidate.01" content={msSiteVerification} />}
     {baiduSiteVerification && <meta name="baidu-site-verification" content={baiduSiteVerification} />}
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="canonical" href={pageUrl} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="云岭星球" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content={previewImageUrl} />
+    <meta property="og:image:alt" content="云岭星球应用图标" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={previewImageUrl} />
     <title>{title}</title>
-    <slot name="head" />
-    {isMatomoEnabled && <MatomoAnalytics host={matomoHost} siteId={matomoSiteId} trackerUrl={matomoTrackerUrl} scriptUrl={matomoScriptUrl} />}
+    <MatomoAnalytics />
     <script is:inline>
       (() => {
         const storageKey = "csust-theme-mode";
         const root = document.documentElement;
         const metaThemeColor = document.querySelector('meta[name="theme-color"]');
         const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-        const getStoredPreference = () => {
-          try {
-            return localStorage.getItem(storageKey) ?? "system";
-          } catch {
-            return "system";
+
+        window.__setTheme = (preference, persist) => {
+          const resolved = preference === "system" ? (mediaQuery.matches ? "dark" : "light") : preference;
+          root.dataset.themePreference = preference;
+          root.dataset.theme = resolved;
+          metaThemeColor?.setAttribute("content", resolved === "dark" ? "#000000" : "#ffffff");
+          document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+            button.setAttribute("aria-pressed", String(button.dataset.themeToggle === preference));
+          });
+          if (persist) {
+            try {
+              localStorage.setItem(storageKey, preference);
+            } catch {}
           }
         };
-        const applyTheme = (preference) => {
-          const resolvedTheme = preference === "system" ? (mediaQuery.matches ? "dark" : "light") : preference;
-          root.dataset.themePreference = preference;
-          root.dataset.theme = resolvedTheme;
-          metaThemeColor?.setAttribute("content", resolvedTheme === "dark" ? "#000000" : "#ffffff");
-        };
-        applyTheme(getStoredPreference());
+
+        let stored = "system";
+        try {
+          stored = localStorage.getItem(storageKey) ?? "system";
+        } catch {}
+
+        window.__setTheme(stored, false);
         root.dataset.ecosystem = /android/i.test(navigator.userAgent) ? "android" : "apple";
       })();
     </script>
   </head>
-  <body class="apple-page min-h-screen antialiased">
+  <body class="min-h-screen antialiased">
     <div class="flex min-h-screen flex-col">
-      <header class="apple-nav-bar fixed inset-x-0 top-0 z-50" data-topbar-shell data-topbar-expanded="false">
+      <header class="apple-nav-bar fixed inset-x-0 top-0 z-50" data-topbar-shell>
         <div class="mx-auto flex h-12 w-full max-w-[1080px] items-center justify-between gap-3 px-4 sm:h-[52px] sm:px-6">
           <a href="/" class="inline-flex min-w-0 shrink-0 items-center gap-2.5">
-            <SmartImage src={appIconImage} alt="云岭星球 Logo" width={28} height={28} densities={[2, 3]} priority wrapperClass="h-7 w-7 shrink-0" imageClass="h-full w-full object-contain" radiusClass="rounded-[6px]" />
+            <Image src={appIconImage} alt="云岭星球 Logo" width={28} height={28} densities={[2, 3]} priority class="h-7 w-7 shrink-0 rounded-[6px] object-contain" />
             <span class="truncate text-[17px] font-semibold tracking-tight text-[var(--page-text)]">云岭星球</span>
           </a>
 
@@ -104,7 +124,7 @@ const isMatomoEnabled = Boolean(matomoHost && matomoSiteId);
         <div class="mx-auto grid w-full max-w-[1080px] grid-cols-2 gap-x-8 gap-y-10 px-5 sm:px-6 lg:grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,0.8fr))] lg:gap-12">
           <div class="col-span-2 max-w-md lg:col-span-1">
             <div class="flex items-center gap-3">
-              <SmartImage src={footerBrand.iconSrc} alt={footerBrand.iconAlt} width={36} height={36} densities={[2, 3]} wrapperClass="h-9 w-9 shrink-0" imageClass="h-full w-full object-cover" radiusClass="rounded-[8px]" />
+              <Image src={footerBrand.iconSrc} alt={footerBrand.iconAlt} width={36} height={36} densities={[2, 3]} class="h-9 w-9 shrink-0 rounded-[8px] object-cover" />
               <p class="text-base font-semibold tracking-tight text-[var(--page-text)]">{footerBrand.title}</p>
             </div>
             <p class="mt-4 leading-6 text-[var(--page-muted)]">{footerBrand.description}</p>
@@ -133,7 +153,7 @@ const isMatomoEnabled = Boolean(matomoHost && matomoSiteId);
             ))
           }
 
-          <div class="col-span-2 flex flex-col items-start gap-4 border-t border-[var(--footer-border)] pt-7 sm:flex-row sm:items-center sm:justify-between lg:col-span-4">
+          <div class="col-span-2 flex flex-col items-start gap-4 border-t border-[var(--nav-border)] pt-7 sm:flex-row sm:items-center sm:justify-between lg:col-span-4">
             <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--page-soft)]">
               <p>{footerBrand.copyright}</p>
               <a href={footerBrand.icp.href} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--page-text)] hover:underline">
@@ -141,9 +161,9 @@ const isMatomoEnabled = Boolean(matomoHost && matomoSiteId);
               </a>
             </div>
             <div class="apple-pill-switcher" role="group" aria-label="外观切换">
-              <button type="button" class="apple-pill-switcher__button !min-w-[3.75rem] !px-3 !py-1.5 !text-xs" data-theme-toggle="light">浅色</button>
-              <button type="button" class="apple-pill-switcher__button !min-w-[3.75rem] !px-3 !py-1.5 !text-xs" data-theme-toggle="dark">深色</button>
-              <button type="button" class="apple-pill-switcher__button !min-w-[4.5rem] !px-3 !py-1.5 !text-xs" data-theme-toggle="system">跟随系统</button>
+              <button type="button" class="apple-pill-switcher__button" data-theme-toggle="light">浅色</button>
+              <button type="button" class="apple-pill-switcher__button" data-theme-toggle="dark">深色</button>
+              <button type="button" class="apple-pill-switcher__button" data-theme-toggle="system">跟随系统</button>
             </div>
           </div>
         </div>
@@ -152,56 +172,25 @@ const isMatomoEnabled = Boolean(matomoHost && matomoSiteId);
 
     <script is:inline>
       (() => {
-        const storageKey = "csust-theme-mode";
         const root = document.documentElement;
-        const themeButtons = Array.from(document.querySelectorAll("[data-theme-toggle]"));
-        const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-        const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-        const getPreference = () => root.dataset.themePreference ?? "system";
-        const resolveTheme = (preference) => (preference === "system" ? (mediaQuery.matches ? "dark" : "light") : preference);
-        const syncButtons = (preference) => {
-          themeButtons.forEach((button) => {
-            const isActive = button instanceof HTMLElement && button.dataset.themeToggle === preference;
-            button.setAttribute("data-active", String(isActive));
-            button.setAttribute("aria-pressed", String(isActive));
-          });
-        };
-        const applyTheme = (preference, persist) => {
-          const resolvedTheme = resolveTheme(preference);
-          root.dataset.themePreference = preference;
-          root.dataset.theme = resolvedTheme;
-          metaThemeColor?.setAttribute("content", resolvedTheme === "dark" ? "#000000" : "#ffffff");
-          syncButtons(preference);
-          if (!persist) {
-            return;
-          }
-          try {
-            localStorage.setItem(storageKey, preference);
-          } catch {}
-        };
+        window.__setTheme(root.dataset.themePreference ?? "system", false);
 
-        syncButtons(getPreference());
-
-        themeButtons.forEach((button) => {
-          button.addEventListener("click", () => {
-            if (!(button instanceof HTMLElement)) {
-              return;
-            }
-            const preference = button.dataset.themeToggle;
-            if (preference === "light" || preference === "dark" || preference === "system") {
-              applyTheme(preference, true);
-            }
-          });
+        document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+          button.addEventListener("click", () => window.__setTheme(button.dataset.themeToggle, true));
         });
 
-        const handleSystemChange = () => {
-          if (getPreference() === "system") {
-            applyTheme("system", false);
+        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+          if (root.dataset.themePreference === "system") {
+            window.__setTheme("system", false);
           }
-        };
-
-        mediaQuery.addEventListener("change", handleSystemChange);
+        });
       })();
+    </script>
+
+    <script>
+      import { updateAndroidDownloadLinks } from "../scripts/shared/platform-page";
+
+      void updateAndroidDownloadLinks();
     </script>
   </body>
 </html>

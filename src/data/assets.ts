@@ -1,33 +1,17 @@
-const appleImageModules = import.meta.glob<{ default: ImageMetadata }>("../assets/Apple/**/*.webp", {
-  eager: true,
-});
+import type { ImageMetadata } from "astro";
 
-const androidImageModules = import.meta.glob<{ default: ImageMetadata }>("../assets/Android/**/*.webp", {
-  eager: true,
-});
+const imageModules = import.meta.glob<{ default: ImageMetadata }>("../assets/**/*.webp", { eager: true });
 
-export const getAppleImage = (path: string) => {
-  const imageModule = appleImageModules[`../assets/Apple/${path}`];
-
+export const getImage = (path: string) => {
+  const imageModule = imageModules[`../assets/${path}`];
   if (!imageModule) {
-    throw new Error(`Missing Apple image asset: ${path}`);
+    throw new Error(`Missing image asset: ${path}`);
   }
-
   return imageModule.default;
 };
 
-export const getAndroidImage = (path: string) => {
-  const imageModule = androidImageModules[`../assets/Android/${path}`];
-
-  if (!imageModule) {
-    throw new Error(`Missing Android image asset: ${path}`);
-  }
-
-  return imageModule.default;
-};
-
-export const appIconImage = getAppleImage("AppIcon.webp");
-export const familyImage = getAppleImage("Family.webp");
-export const iphoneHeroImage = getAppleImage("iPhone/1.webp");
-export const androidPhoneHeroImage = getAndroidImage("Phone/01_overview.webp");
-export const androidTabletHeroImage = getAndroidImage("Tablet/01_overview.webp");
+export const appIconImage = getImage("Apple/AppIcon.webp");
+export const familyImage = getImage("Apple/Family.webp");
+export const iphoneHeroImage = getImage("Apple/iPhone/1.webp");
+export const androidPhoneHeroImage = getImage("Android/Phone/01_overview.webp");
+export const androidTabletHeroImage = getImage("Android/Tablet/01_overview.webp");

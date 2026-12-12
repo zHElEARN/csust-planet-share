@@ -1,14 +1,11 @@
 ---
 import InfoPageLayout from "../components/shared/InfoPageLayout.astro";
-
-const title = "云岭星球 | 支持与反馈";
-const description = "云岭星球的支持与反馈页面。";
-const feedbackUrl = "https://my.feishu.cn/share/base/form/shrcnmYT0Hn0MEWoV11cnfi7zHg";
+import { feedbackUrl } from "../data/site";
 ---
 
 <InfoPageLayout
-  title={title}
-  description={description}
+  title="云岭星球 | 支持与反馈"
+  description="云岭星球的支持与反馈页面。"
   heading="支持与反馈"
   lead="感谢您使用云岭星球。如果您在使用过程中遇到任何问题，或者有任何建议，欢迎通过以下方式与我们联系。"
 >
