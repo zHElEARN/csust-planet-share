@@ -2,12 +2,6 @@ import type { ImageMetadata } from "astro";
 import { getImage } from "./assets";
 import { appStoreUrl, testFlightUrl, type LinkListItem } from "./site";
 
-export const pageTitle = "云岭星球 | 课表、成绩、电量与校园日常";
-export const pageDescription = "云岭星球官方下载页，原生支持 iPhone、iPad、Mac 与 Android 手机、平板。";
-
-export const featuresPageTitle = "功能一览 | 云岭星球";
-export const featuresPageDescription = "浏览云岭星球在 iPhone、iPhone Duo、iPad、Mac 以及 Android 手机与平板上的完整界面与功能。";
-
 export const featureHighlights = [
   {
     title: "课表与日程",
